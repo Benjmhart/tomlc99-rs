@@ -1,0 +1,1803 @@
+company = "safe-rust"
+root_values = [1, 2, 3, 4]
+
+[service0]
+title = "service number 0 \u20AC"
+active = false
+id = 100000
+hex_id = 0x000000
+rating = 0.125
+created = 2026-12-15T01:02:03.000Z
+ports = [8000, 9000, 10000]
+nested = { enabled = true, values = [[0, 1], [2]], note = 'literal 0' }
+
+[service1]
+title = "service number 1 \u20AC"
+active = true
+id = 100001
+hex_id = 0x000001
+rating = 1.125
+created = 2026-12-15T01:02:03.001Z
+ports = [8001, 9001, 10001]
+nested = { enabled = true, values = [[1, 2], [3]], note = 'literal 1' }
+
+[service2]
+title = "service number 2 \u20AC"
+active = false
+id = 100002
+hex_id = 0x000002
+rating = 2.125
+created = 2026-12-15T01:02:03.002Z
+ports = [8002, 9002, 10002]
+nested = { enabled = true, values = [[2, 3], [4]], note = 'literal 2' }
+
+[service3]
+title = "service number 3 \u20AC"
+active = true
+id = 100003
+hex_id = 0x000003
+rating = 3.125
+created = 2026-12-15T01:02:03.003Z
+ports = [8003, 9003, 10003]
+nested = { enabled = true, values = [[3, 4], [5]], note = 'literal 3' }
+
+[service4]
+title = "service number 4 \u20AC"
+active = false
+id = 100004
+hex_id = 0x000004
+rating = 4.125
+created = 2026-12-15T01:02:03.004Z
+ports = [8004, 9004, 10004]
+nested = { enabled = true, values = [[4, 5], [6]], note = 'literal 4' }
+
+[service5]
+title = "service number 5 \u20AC"
+active = true
+id = 100005
+hex_id = 0x000005
+rating = 5.125
+created = 2026-12-15T01:02:03.005Z
+ports = [8005, 9005, 10005]
+nested = { enabled = true, values = [[5, 6], [7]], note = 'literal 5' }
+
+[service6]
+title = "service number 6 \u20AC"
+active = false
+id = 100006
+hex_id = 0x000006
+rating = 6.125
+created = 2026-12-15T01:02:03.006Z
+ports = [8006, 9006, 10006]
+nested = { enabled = true, values = [[6, 7], [8]], note = 'literal 6' }
+
+[service7]
+title = "service number 7 \u20AC"
+active = true
+id = 100007
+hex_id = 0x000007
+rating = 7.125
+created = 2026-12-15T01:02:03.007Z
+ports = [8007, 9007, 10007]
+nested = { enabled = true, values = [[7, 8], [9]], note = 'literal 7' }
+
+[service8]
+title = "service number 8 \u20AC"
+active = false
+id = 100008
+hex_id = 0x000008
+rating = 8.125
+created = 2026-12-15T01:02:03.008Z
+ports = [8008, 9008, 10008]
+nested = { enabled = true, values = [[8, 9], [10]], note = 'literal 8' }
+
+[service9]
+title = "service number 9 \u20AC"
+active = true
+id = 100009
+hex_id = 0x000009
+rating = 9.125
+created = 2026-12-15T01:02:03.009Z
+ports = [8009, 9009, 10009]
+nested = { enabled = true, values = [[9, 10], [11]], note = 'literal 9' }
+
+[service10]
+title = "service number 10 \u20AC"
+active = false
+id = 100010
+hex_id = 0x00000A
+rating = 10.125
+created = 2026-12-15T01:02:03.010Z
+ports = [8010, 9010, 10010]
+nested = { enabled = true, values = [[10, 11], [12]], note = 'literal 10' }
+
+[service11]
+title = "service number 11 \u20AC"
+active = true
+id = 100011
+hex_id = 0x00000B
+rating = 11.125
+created = 2026-12-15T01:02:03.011Z
+ports = [8011, 9011, 10011]
+nested = { enabled = true, values = [[11, 12], [13]], note = 'literal 11' }
+
+[service12]
+title = "service number 12 \u20AC"
+active = false
+id = 100012
+hex_id = 0x00000C
+rating = 12.125
+created = 2026-12-15T01:02:03.012Z
+ports = [8012, 9012, 10012]
+nested = { enabled = true, values = [[12, 13], [14]], note = 'literal 12' }
+
+[service13]
+title = "service number 13 \u20AC"
+active = true
+id = 100013
+hex_id = 0x00000D
+rating = 13.125
+created = 2026-12-15T01:02:03.013Z
+ports = [8013, 9013, 10013]
+nested = { enabled = true, values = [[13, 14], [15]], note = 'literal 13' }
+
+[service14]
+title = "service number 14 \u20AC"
+active = false
+id = 100014
+hex_id = 0x00000E
+rating = 14.125
+created = 2026-12-15T01:02:03.014Z
+ports = [8014, 9014, 10014]
+nested = { enabled = true, values = [[14, 15], [16]], note = 'literal 14' }
+
+[service15]
+title = "service number 15 \u20AC"
+active = true
+id = 100015
+hex_id = 0x00000F
+rating = 15.125
+created = 2026-12-15T01:02:03.015Z
+ports = [8015, 9015, 10015]
+nested = { enabled = true, values = [[15, 16], [17]], note = 'literal 15' }
+
+[service16]
+title = "service number 16 \u20AC"
+active = false
+id = 100016
+hex_id = 0x000010
+rating = 16.125
+created = 2026-12-15T01:02:03.016Z
+ports = [8016, 9016, 10016]
+nested = { enabled = true, values = [[16, 17], [18]], note = 'literal 16' }
+
+[service17]
+title = "service number 17 \u20AC"
+active = true
+id = 100017
+hex_id = 0x000011
+rating = 17.125
+created = 2026-12-15T01:02:03.017Z
+ports = [8017, 9017, 10017]
+nested = { enabled = true, values = [[17, 18], [19]], note = 'literal 17' }
+
+[service18]
+title = "service number 18 \u20AC"
+active = false
+id = 100018
+hex_id = 0x000012
+rating = 18.125
+created = 2026-12-15T01:02:03.018Z
+ports = [8018, 9018, 10018]
+nested = { enabled = true, values = [[18, 19], [20]], note = 'literal 18' }
+
+[service19]
+title = "service number 19 \u20AC"
+active = true
+id = 100019
+hex_id = 0x000013
+rating = 19.125
+created = 2026-12-15T01:02:03.019Z
+ports = [8019, 9019, 10019]
+nested = { enabled = true, values = [[19, 20], [21]], note = 'literal 19' }
+
+[service20]
+title = "service number 20 \u20AC"
+active = false
+id = 100020
+hex_id = 0x000014
+rating = 20.125
+created = 2026-12-15T01:02:03.020Z
+ports = [8020, 9020, 10020]
+nested = { enabled = true, values = [[20, 21], [22]], note = 'literal 20' }
+
+[service21]
+title = "service number 21 \u20AC"
+active = true
+id = 100021
+hex_id = 0x000015
+rating = 21.125
+created = 2026-12-15T01:02:03.021Z
+ports = [8021, 9021, 10021]
+nested = { enabled = true, values = [[21, 22], [23]], note = 'literal 21' }
+
+[service22]
+title = "service number 22 \u20AC"
+active = false
+id = 100022
+hex_id = 0x000016
+rating = 22.125
+created = 2026-12-15T01:02:03.022Z
+ports = [8022, 9022, 10022]
+nested = { enabled = true, values = [[22, 23], [24]], note = 'literal 22' }
+
+[service23]
+title = "service number 23 \u20AC"
+active = true
+id = 100023
+hex_id = 0x000017
+rating = 23.125
+created = 2026-12-15T01:02:03.023Z
+ports = [8023, 9023, 10023]
+nested = { enabled = true, values = [[23, 24], [25]], note = 'literal 23' }
+
+[service24]
+title = "service number 24 \u20AC"
+active = false
+id = 100024
+hex_id = 0x000018
+rating = 24.125
+created = 2026-12-15T01:02:03.024Z
+ports = [8024, 9024, 10024]
+nested = { enabled = true, values = [[24, 25], [26]], note = 'literal 24' }
+
+[service25]
+title = "service number 25 \u20AC"
+active = true
+id = 100025
+hex_id = 0x000019
+rating = 25.125
+created = 2026-12-15T01:02:03.025Z
+ports = [8025, 9025, 10025]
+nested = { enabled = true, values = [[25, 26], [27]], note = 'literal 25' }
+
+[service26]
+title = "service number 26 \u20AC"
+active = false
+id = 100026
+hex_id = 0x00001A
+rating = 26.125
+created = 2026-12-15T01:02:03.026Z
+ports = [8026, 9026, 10026]
+nested = { enabled = true, values = [[26, 27], [28]], note = 'literal 26' }
+
+[service27]
+title = "service number 27 \u20AC"
+active = true
+id = 100027
+hex_id = 0x00001B
+rating = 27.125
+created = 2026-12-15T01:02:03.027Z
+ports = [8027, 9027, 10027]
+nested = { enabled = true, values = [[27, 28], [29]], note = 'literal 27' }
+
+[service28]
+title = "service number 28 \u20AC"
+active = false
+id = 100028
+hex_id = 0x00001C
+rating = 28.125
+created = 2026-12-15T01:02:03.028Z
+ports = [8028, 9028, 10028]
+nested = { enabled = true, values = [[28, 29], [30]], note = 'literal 28' }
+
+[service29]
+title = "service number 29 \u20AC"
+active = true
+id = 100029
+hex_id = 0x00001D
+rating = 29.125
+created = 2026-12-15T01:02:03.029Z
+ports = [8029, 9029, 10029]
+nested = { enabled = true, values = [[29, 30], [31]], note = 'literal 29' }
+
+[service30]
+title = "service number 30 \u20AC"
+active = false
+id = 100030
+hex_id = 0x00001E
+rating = 30.125
+created = 2026-12-15T01:02:03.030Z
+ports = [8030, 9030, 10030]
+nested = { enabled = true, values = [[30, 31], [32]], note = 'literal 30' }
+
+[service31]
+title = "service number 31 \u20AC"
+active = true
+id = 100031
+hex_id = 0x00001F
+rating = 31.125
+created = 2026-12-15T01:02:03.031Z
+ports = [8031, 9031, 10031]
+nested = { enabled = true, values = [[31, 32], [33]], note = 'literal 31' }
+
+[service32]
+title = "service number 32 \u20AC"
+active = false
+id = 100032
+hex_id = 0x000020
+rating = 32.125
+created = 2026-12-15T01:02:03.032Z
+ports = [8032, 9032, 10032]
+nested = { enabled = true, values = [[32, 33], [34]], note = 'literal 32' }
+
+[service33]
+title = "service number 33 \u20AC"
+active = true
+id = 100033
+hex_id = 0x000021
+rating = 33.125
+created = 2026-12-15T01:02:03.033Z
+ports = [8033, 9033, 10033]
+nested = { enabled = true, values = [[33, 34], [35]], note = 'literal 33' }
+
+[service34]
+title = "service number 34 \u20AC"
+active = false
+id = 100034
+hex_id = 0x000022
+rating = 34.125
+created = 2026-12-15T01:02:03.034Z
+ports = [8034, 9034, 10034]
+nested = { enabled = true, values = [[34, 35], [36]], note = 'literal 34' }
+
+[service35]
+title = "service number 35 \u20AC"
+active = true
+id = 100035
+hex_id = 0x000023
+rating = 35.125
+created = 2026-12-15T01:02:03.035Z
+ports = [8035, 9035, 10035]
+nested = { enabled = true, values = [[35, 36], [37]], note = 'literal 35' }
+
+[service36]
+title = "service number 36 \u20AC"
+active = false
+id = 100036
+hex_id = 0x000024
+rating = 36.125
+created = 2026-12-15T01:02:03.036Z
+ports = [8036, 9036, 10036]
+nested = { enabled = true, values = [[36, 37], [38]], note = 'literal 36' }
+
+[service37]
+title = "service number 37 \u20AC"
+active = true
+id = 100037
+hex_id = 0x000025
+rating = 37.125
+created = 2026-12-15T01:02:03.037Z
+ports = [8037, 9037, 10037]
+nested = { enabled = true, values = [[37, 38], [39]], note = 'literal 37' }
+
+[service38]
+title = "service number 38 \u20AC"
+active = false
+id = 100038
+hex_id = 0x000026
+rating = 38.125
+created = 2026-12-15T01:02:03.038Z
+ports = [8038, 9038, 10038]
+nested = { enabled = true, values = [[38, 39], [40]], note = 'literal 38' }
+
+[service39]
+title = "service number 39 \u20AC"
+active = true
+id = 100039
+hex_id = 0x000027
+rating = 39.125
+created = 2026-12-15T01:02:03.039Z
+ports = [8039, 9039, 10039]
+nested = { enabled = true, values = [[39, 40], [41]], note = 'literal 39' }
+
+[service40]
+title = "service number 40 \u20AC"
+active = false
+id = 100040
+hex_id = 0x000028
+rating = 40.125
+created = 2026-12-15T01:02:03.040Z
+ports = [8040, 9040, 10040]
+nested = { enabled = true, values = [[40, 41], [42]], note = 'literal 40' }
+
+[service41]
+title = "service number 41 \u20AC"
+active = true
+id = 100041
+hex_id = 0x000029
+rating = 41.125
+created = 2026-12-15T01:02:03.041Z
+ports = [8041, 9041, 10041]
+nested = { enabled = true, values = [[41, 42], [43]], note = 'literal 41' }
+
+[service42]
+title = "service number 42 \u20AC"
+active = false
+id = 100042
+hex_id = 0x00002A
+rating = 42.125
+created = 2026-12-15T01:02:03.042Z
+ports = [8042, 9042, 10042]
+nested = { enabled = true, values = [[42, 43], [44]], note = 'literal 42' }
+
+[service43]
+title = "service number 43 \u20AC"
+active = true
+id = 100043
+hex_id = 0x00002B
+rating = 43.125
+created = 2026-12-15T01:02:03.043Z
+ports = [8043, 9043, 10043]
+nested = { enabled = true, values = [[43, 44], [45]], note = 'literal 43' }
+
+[service44]
+title = "service number 44 \u20AC"
+active = false
+id = 100044
+hex_id = 0x00002C
+rating = 44.125
+created = 2026-12-15T01:02:03.044Z
+ports = [8044, 9044, 10044]
+nested = { enabled = true, values = [[44, 45], [46]], note = 'literal 44' }
+
+[service45]
+title = "service number 45 \u20AC"
+active = true
+id = 100045
+hex_id = 0x00002D
+rating = 45.125
+created = 2026-12-15T01:02:03.045Z
+ports = [8045, 9045, 10045]
+nested = { enabled = true, values = [[45, 46], [47]], note = 'literal 45' }
+
+[service46]
+title = "service number 46 \u20AC"
+active = false
+id = 100046
+hex_id = 0x00002E
+rating = 46.125
+created = 2026-12-15T01:02:03.046Z
+ports = [8046, 9046, 10046]
+nested = { enabled = true, values = [[46, 47], [48]], note = 'literal 46' }
+
+[service47]
+title = "service number 47 \u20AC"
+active = true
+id = 100047
+hex_id = 0x00002F
+rating = 47.125
+created = 2026-12-15T01:02:03.047Z
+ports = [8047, 9047, 10047]
+nested = { enabled = true, values = [[47, 48], [49]], note = 'literal 47' }
+
+[service48]
+title = "service number 48 \u20AC"
+active = false
+id = 100048
+hex_id = 0x000030
+rating = 48.125
+created = 2026-12-15T01:02:03.048Z
+ports = [8048, 9048, 10048]
+nested = { enabled = true, values = [[48, 49], [50]], note = 'literal 48' }
+
+[service49]
+title = "service number 49 \u20AC"
+active = true
+id = 100049
+hex_id = 0x000031
+rating = 49.125
+created = 2026-12-15T01:02:03.049Z
+ports = [8049, 9049, 10049]
+nested = { enabled = true, values = [[49, 50], [51]], note = 'literal 49' }
+
+[service50]
+title = "service number 50 \u20AC"
+active = false
+id = 100050
+hex_id = 0x000032
+rating = 50.125
+created = 2026-12-15T01:02:03.050Z
+ports = [8050, 9050, 10050]
+nested = { enabled = true, values = [[50, 51], [52]], note = 'literal 50' }
+
+[service51]
+title = "service number 51 \u20AC"
+active = true
+id = 100051
+hex_id = 0x000033
+rating = 51.125
+created = 2026-12-15T01:02:03.051Z
+ports = [8051, 9051, 10051]
+nested = { enabled = true, values = [[51, 52], [53]], note = 'literal 51' }
+
+[service52]
+title = "service number 52 \u20AC"
+active = false
+id = 100052
+hex_id = 0x000034
+rating = 52.125
+created = 2026-12-15T01:02:03.052Z
+ports = [8052, 9052, 10052]
+nested = { enabled = true, values = [[52, 53], [54]], note = 'literal 52' }
+
+[service53]
+title = "service number 53 \u20AC"
+active = true
+id = 100053
+hex_id = 0x000035
+rating = 53.125
+created = 2026-12-15T01:02:03.053Z
+ports = [8053, 9053, 10053]
+nested = { enabled = true, values = [[53, 54], [55]], note = 'literal 53' }
+
+[service54]
+title = "service number 54 \u20AC"
+active = false
+id = 100054
+hex_id = 0x000036
+rating = 54.125
+created = 2026-12-15T01:02:03.054Z
+ports = [8054, 9054, 10054]
+nested = { enabled = true, values = [[54, 55], [56]], note = 'literal 54' }
+
+[service55]
+title = "service number 55 \u20AC"
+active = true
+id = 100055
+hex_id = 0x000037
+rating = 55.125
+created = 2026-12-15T01:02:03.055Z
+ports = [8055, 9055, 10055]
+nested = { enabled = true, values = [[55, 56], [57]], note = 'literal 55' }
+
+[service56]
+title = "service number 56 \u20AC"
+active = false
+id = 100056
+hex_id = 0x000038
+rating = 56.125
+created = 2026-12-15T01:02:03.056Z
+ports = [8056, 9056, 10056]
+nested = { enabled = true, values = [[56, 57], [58]], note = 'literal 56' }
+
+[service57]
+title = "service number 57 \u20AC"
+active = true
+id = 100057
+hex_id = 0x000039
+rating = 57.125
+created = 2026-12-15T01:02:03.057Z
+ports = [8057, 9057, 10057]
+nested = { enabled = true, values = [[57, 58], [59]], note = 'literal 57' }
+
+[service58]
+title = "service number 58 \u20AC"
+active = false
+id = 100058
+hex_id = 0x00003A
+rating = 58.125
+created = 2026-12-15T01:02:03.058Z
+ports = [8058, 9058, 10058]
+nested = { enabled = true, values = [[58, 59], [60]], note = 'literal 58' }
+
+[service59]
+title = "service number 59 \u20AC"
+active = true
+id = 100059
+hex_id = 0x00003B
+rating = 59.125
+created = 2026-12-15T01:02:03.059Z
+ports = [8059, 9059, 10059]
+nested = { enabled = true, values = [[59, 60], [61]], note = 'literal 59' }
+
+[service60]
+title = "service number 60 \u20AC"
+active = false
+id = 100060
+hex_id = 0x00003C
+rating = 60.125
+created = 2026-12-15T01:02:03.060Z
+ports = [8060, 9060, 10060]
+nested = { enabled = true, values = [[60, 61], [62]], note = 'literal 60' }
+
+[service61]
+title = "service number 61 \u20AC"
+active = true
+id = 100061
+hex_id = 0x00003D
+rating = 61.125
+created = 2026-12-15T01:02:03.061Z
+ports = [8061, 9061, 10061]
+nested = { enabled = true, values = [[61, 62], [63]], note = 'literal 61' }
+
+[service62]
+title = "service number 62 \u20AC"
+active = false
+id = 100062
+hex_id = 0x00003E
+rating = 62.125
+created = 2026-12-15T01:02:03.062Z
+ports = [8062, 9062, 10062]
+nested = { enabled = true, values = [[62, 63], [64]], note = 'literal 62' }
+
+[service63]
+title = "service number 63 \u20AC"
+active = true
+id = 100063
+hex_id = 0x00003F
+rating = 63.125
+created = 2026-12-15T01:02:03.063Z
+ports = [8063, 9063, 10063]
+nested = { enabled = true, values = [[63, 64], [65]], note = 'literal 63' }
+
+[service64]
+title = "service number 64 \u20AC"
+active = false
+id = 100064
+hex_id = 0x000040
+rating = 64.125
+created = 2026-12-15T01:02:03.064Z
+ports = [8064, 9064, 10064]
+nested = { enabled = true, values = [[64, 65], [66]], note = 'literal 64' }
+
+[service65]
+title = "service number 65 \u20AC"
+active = true
+id = 100065
+hex_id = 0x000041
+rating = 65.125
+created = 2026-12-15T01:02:03.065Z
+ports = [8065, 9065, 10065]
+nested = { enabled = true, values = [[65, 66], [67]], note = 'literal 65' }
+
+[service66]
+title = "service number 66 \u20AC"
+active = false
+id = 100066
+hex_id = 0x000042
+rating = 66.125
+created = 2026-12-15T01:02:03.066Z
+ports = [8066, 9066, 10066]
+nested = { enabled = true, values = [[66, 67], [68]], note = 'literal 66' }
+
+[service67]
+title = "service number 67 \u20AC"
+active = true
+id = 100067
+hex_id = 0x000043
+rating = 67.125
+created = 2026-12-15T01:02:03.067Z
+ports = [8067, 9067, 10067]
+nested = { enabled = true, values = [[67, 68], [69]], note = 'literal 67' }
+
+[service68]
+title = "service number 68 \u20AC"
+active = false
+id = 100068
+hex_id = 0x000044
+rating = 68.125
+created = 2026-12-15T01:02:03.068Z
+ports = [8068, 9068, 10068]
+nested = { enabled = true, values = [[68, 69], [70]], note = 'literal 68' }
+
+[service69]
+title = "service number 69 \u20AC"
+active = true
+id = 100069
+hex_id = 0x000045
+rating = 69.125
+created = 2026-12-15T01:02:03.069Z
+ports = [8069, 9069, 10069]
+nested = { enabled = true, values = [[69, 70], [71]], note = 'literal 69' }
+
+[service70]
+title = "service number 70 \u20AC"
+active = false
+id = 100070
+hex_id = 0x000046
+rating = 70.125
+created = 2026-12-15T01:02:03.070Z
+ports = [8070, 9070, 10070]
+nested = { enabled = true, values = [[70, 71], [72]], note = 'literal 70' }
+
+[service71]
+title = "service number 71 \u20AC"
+active = true
+id = 100071
+hex_id = 0x000047
+rating = 71.125
+created = 2026-12-15T01:02:03.071Z
+ports = [8071, 9071, 10071]
+nested = { enabled = true, values = [[71, 72], [73]], note = 'literal 71' }
+
+[service72]
+title = "service number 72 \u20AC"
+active = false
+id = 100072
+hex_id = 0x000048
+rating = 72.125
+created = 2026-12-15T01:02:03.072Z
+ports = [8072, 9072, 10072]
+nested = { enabled = true, values = [[72, 73], [74]], note = 'literal 72' }
+
+[service73]
+title = "service number 73 \u20AC"
+active = true
+id = 100073
+hex_id = 0x000049
+rating = 73.125
+created = 2026-12-15T01:02:03.073Z
+ports = [8073, 9073, 10073]
+nested = { enabled = true, values = [[73, 74], [75]], note = 'literal 73' }
+
+[service74]
+title = "service number 74 \u20AC"
+active = false
+id = 100074
+hex_id = 0x00004A
+rating = 74.125
+created = 2026-12-15T01:02:03.074Z
+ports = [8074, 9074, 10074]
+nested = { enabled = true, values = [[74, 75], [76]], note = 'literal 74' }
+
+[service75]
+title = "service number 75 \u20AC"
+active = true
+id = 100075
+hex_id = 0x00004B
+rating = 75.125
+created = 2026-12-15T01:02:03.075Z
+ports = [8075, 9075, 10075]
+nested = { enabled = true, values = [[75, 76], [77]], note = 'literal 75' }
+
+[service76]
+title = "service number 76 \u20AC"
+active = false
+id = 100076
+hex_id = 0x00004C
+rating = 76.125
+created = 2026-12-15T01:02:03.076Z
+ports = [8076, 9076, 10076]
+nested = { enabled = true, values = [[76, 77], [78]], note = 'literal 76' }
+
+[service77]
+title = "service number 77 \u20AC"
+active = true
+id = 100077
+hex_id = 0x00004D
+rating = 77.125
+created = 2026-12-15T01:02:03.077Z
+ports = [8077, 9077, 10077]
+nested = { enabled = true, values = [[77, 78], [79]], note = 'literal 77' }
+
+[service78]
+title = "service number 78 \u20AC"
+active = false
+id = 100078
+hex_id = 0x00004E
+rating = 78.125
+created = 2026-12-15T01:02:03.078Z
+ports = [8078, 9078, 10078]
+nested = { enabled = true, values = [[78, 79], [80]], note = 'literal 78' }
+
+[service79]
+title = "service number 79 \u20AC"
+active = true
+id = 100079
+hex_id = 0x00004F
+rating = 79.125
+created = 2026-12-15T01:02:03.079Z
+ports = [8079, 9079, 10079]
+nested = { enabled = true, values = [[79, 80], [81]], note = 'literal 79' }
+
+[service80]
+title = "service number 80 \u20AC"
+active = false
+id = 100080
+hex_id = 0x000050
+rating = 80.125
+created = 2026-12-15T01:02:03.080Z
+ports = [8080, 9080, 10080]
+nested = { enabled = true, values = [[80, 81], [82]], note = 'literal 80' }
+
+[service81]
+title = "service number 81 \u20AC"
+active = true
+id = 100081
+hex_id = 0x000051
+rating = 81.125
+created = 2026-12-15T01:02:03.081Z
+ports = [8081, 9081, 10081]
+nested = { enabled = true, values = [[81, 82], [83]], note = 'literal 81' }
+
+[service82]
+title = "service number 82 \u20AC"
+active = false
+id = 100082
+hex_id = 0x000052
+rating = 82.125
+created = 2026-12-15T01:02:03.082Z
+ports = [8082, 9082, 10082]
+nested = { enabled = true, values = [[82, 83], [84]], note = 'literal 82' }
+
+[service83]
+title = "service number 83 \u20AC"
+active = true
+id = 100083
+hex_id = 0x000053
+rating = 83.125
+created = 2026-12-15T01:02:03.083Z
+ports = [8083, 9083, 10083]
+nested = { enabled = true, values = [[83, 84], [85]], note = 'literal 83' }
+
+[service84]
+title = "service number 84 \u20AC"
+active = false
+id = 100084
+hex_id = 0x000054
+rating = 84.125
+created = 2026-12-15T01:02:03.084Z
+ports = [8084, 9084, 10084]
+nested = { enabled = true, values = [[84, 85], [86]], note = 'literal 84' }
+
+[service85]
+title = "service number 85 \u20AC"
+active = true
+id = 100085
+hex_id = 0x000055
+rating = 85.125
+created = 2026-12-15T01:02:03.085Z
+ports = [8085, 9085, 10085]
+nested = { enabled = true, values = [[85, 86], [87]], note = 'literal 85' }
+
+[service86]
+title = "service number 86 \u20AC"
+active = false
+id = 100086
+hex_id = 0x000056
+rating = 86.125
+created = 2026-12-15T01:02:03.086Z
+ports = [8086, 9086, 10086]
+nested = { enabled = true, values = [[86, 87], [88]], note = 'literal 86' }
+
+[service87]
+title = "service number 87 \u20AC"
+active = true
+id = 100087
+hex_id = 0x000057
+rating = 87.125
+created = 2026-12-15T01:02:03.087Z
+ports = [8087, 9087, 10087]
+nested = { enabled = true, values = [[87, 88], [89]], note = 'literal 87' }
+
+[service88]
+title = "service number 88 \u20AC"
+active = false
+id = 100088
+hex_id = 0x000058
+rating = 88.125
+created = 2026-12-15T01:02:03.088Z
+ports = [8088, 9088, 10088]
+nested = { enabled = true, values = [[88, 89], [90]], note = 'literal 88' }
+
+[service89]
+title = "service number 89 \u20AC"
+active = true
+id = 100089
+hex_id = 0x000059
+rating = 89.125
+created = 2026-12-15T01:02:03.089Z
+ports = [8089, 9089, 10089]
+nested = { enabled = true, values = [[89, 90], [91]], note = 'literal 89' }
+
+[service90]
+title = "service number 90 \u20AC"
+active = false
+id = 100090
+hex_id = 0x00005A
+rating = 90.125
+created = 2026-12-15T01:02:03.090Z
+ports = [8090, 9090, 10090]
+nested = { enabled = true, values = [[90, 91], [92]], note = 'literal 90' }
+
+[service91]
+title = "service number 91 \u20AC"
+active = true
+id = 100091
+hex_id = 0x00005B
+rating = 91.125
+created = 2026-12-15T01:02:03.091Z
+ports = [8091, 9091, 10091]
+nested = { enabled = true, values = [[91, 92], [93]], note = 'literal 91' }
+
+[service92]
+title = "service number 92 \u20AC"
+active = false
+id = 100092
+hex_id = 0x00005C
+rating = 92.125
+created = 2026-12-15T01:02:03.092Z
+ports = [8092, 9092, 10092]
+nested = { enabled = true, values = [[92, 93], [94]], note = 'literal 92' }
+
+[service93]
+title = "service number 93 \u20AC"
+active = true
+id = 100093
+hex_id = 0x00005D
+rating = 93.125
+created = 2026-12-15T01:02:03.093Z
+ports = [8093, 9093, 10093]
+nested = { enabled = true, values = [[93, 94], [95]], note = 'literal 93' }
+
+[service94]
+title = "service number 94 \u20AC"
+active = false
+id = 100094
+hex_id = 0x00005E
+rating = 94.125
+created = 2026-12-15T01:02:03.094Z
+ports = [8094, 9094, 10094]
+nested = { enabled = true, values = [[94, 95], [96]], note = 'literal 94' }
+
+[service95]
+title = "service number 95 \u20AC"
+active = true
+id = 100095
+hex_id = 0x00005F
+rating = 95.125
+created = 2026-12-15T01:02:03.095Z
+ports = [8095, 9095, 10095]
+nested = { enabled = true, values = [[95, 96], [97]], note = 'literal 95' }
+
+[service96]
+title = "service number 96 \u20AC"
+active = false
+id = 100096
+hex_id = 0x000060
+rating = 96.125
+created = 2026-12-15T01:02:03.096Z
+ports = [8096, 9096, 10096]
+nested = { enabled = true, values = [[96, 97], [98]], note = 'literal 96' }
+
+[service97]
+title = "service number 97 \u20AC"
+active = true
+id = 100097
+hex_id = 0x000061
+rating = 97.125
+created = 2026-12-15T01:02:03.097Z
+ports = [8097, 9097, 10097]
+nested = { enabled = true, values = [[97, 98], [99]], note = 'literal 97' }
+
+[service98]
+title = "service number 98 \u20AC"
+active = false
+id = 100098
+hex_id = 0x000062
+rating = 98.125
+created = 2026-12-15T01:02:03.098Z
+ports = [8098, 9098, 10098]
+nested = { enabled = true, values = [[98, 99], [100]], note = 'literal 98' }
+
+[service99]
+title = "service number 99 \u20AC"
+active = true
+id = 100099
+hex_id = 0x000063
+rating = 99.125
+created = 2026-12-15T01:02:03.099Z
+ports = [8099, 9099, 10099]
+nested = { enabled = true, values = [[99, 100], [101]], note = 'literal 99' }
+
+[service100]
+title = "service number 100 \u20AC"
+active = false
+id = 100100
+hex_id = 0x000064
+rating = 100.125
+created = 2026-12-15T01:02:03.100Z
+ports = [8100, 9100, 10100]
+nested = { enabled = true, values = [[100, 101], [102]], note = 'literal 100' }
+
+[service101]
+title = "service number 101 \u20AC"
+active = true
+id = 100101
+hex_id = 0x000065
+rating = 101.125
+created = 2026-12-15T01:02:03.101Z
+ports = [8101, 9101, 10101]
+nested = { enabled = true, values = [[101, 102], [103]], note = 'literal 101' }
+
+[service102]
+title = "service number 102 \u20AC"
+active = false
+id = 100102
+hex_id = 0x000066
+rating = 102.125
+created = 2026-12-15T01:02:03.102Z
+ports = [8102, 9102, 10102]
+nested = { enabled = true, values = [[102, 103], [104]], note = 'literal 102' }
+
+[service103]
+title = "service number 103 \u20AC"
+active = true
+id = 100103
+hex_id = 0x000067
+rating = 103.125
+created = 2026-12-15T01:02:03.103Z
+ports = [8103, 9103, 10103]
+nested = { enabled = true, values = [[103, 104], [105]], note = 'literal 103' }
+
+[service104]
+title = "service number 104 \u20AC"
+active = false
+id = 100104
+hex_id = 0x000068
+rating = 104.125
+created = 2026-12-15T01:02:03.104Z
+ports = [8104, 9104, 10104]
+nested = { enabled = true, values = [[104, 105], [106]], note = 'literal 104' }
+
+[service105]
+title = "service number 105 \u20AC"
+active = true
+id = 100105
+hex_id = 0x000069
+rating = 105.125
+created = 2026-12-15T01:02:03.105Z
+ports = [8105, 9105, 10105]
+nested = { enabled = true, values = [[105, 106], [107]], note = 'literal 105' }
+
+[service106]
+title = "service number 106 \u20AC"
+active = false
+id = 100106
+hex_id = 0x00006A
+rating = 106.125
+created = 2026-12-15T01:02:03.106Z
+ports = [8106, 9106, 10106]
+nested = { enabled = true, values = [[106, 107], [108]], note = 'literal 106' }
+
+[service107]
+title = "service number 107 \u20AC"
+active = true
+id = 100107
+hex_id = 0x00006B
+rating = 107.125
+created = 2026-12-15T01:02:03.107Z
+ports = [8107, 9107, 10107]
+nested = { enabled = true, values = [[107, 108], [109]], note = 'literal 107' }
+
+[service108]
+title = "service number 108 \u20AC"
+active = false
+id = 100108
+hex_id = 0x00006C
+rating = 108.125
+created = 2026-12-15T01:02:03.108Z
+ports = [8108, 9108, 10108]
+nested = { enabled = true, values = [[108, 109], [110]], note = 'literal 108' }
+
+[service109]
+title = "service number 109 \u20AC"
+active = true
+id = 100109
+hex_id = 0x00006D
+rating = 109.125
+created = 2026-12-15T01:02:03.109Z
+ports = [8109, 9109, 10109]
+nested = { enabled = true, values = [[109, 110], [111]], note = 'literal 109' }
+
+[service110]
+title = "service number 110 \u20AC"
+active = false
+id = 100110
+hex_id = 0x00006E
+rating = 110.125
+created = 2026-12-15T01:02:03.110Z
+ports = [8110, 9110, 10110]
+nested = { enabled = true, values = [[110, 111], [112]], note = 'literal 110' }
+
+[service111]
+title = "service number 111 \u20AC"
+active = true
+id = 100111
+hex_id = 0x00006F
+rating = 111.125
+created = 2026-12-15T01:02:03.111Z
+ports = [8111, 9111, 10111]
+nested = { enabled = true, values = [[111, 112], [113]], note = 'literal 111' }
+
+[service112]
+title = "service number 112 \u20AC"
+active = false
+id = 100112
+hex_id = 0x000070
+rating = 112.125
+created = 2026-12-15T01:02:03.112Z
+ports = [8112, 9112, 10112]
+nested = { enabled = true, values = [[112, 113], [114]], note = 'literal 112' }
+
+[service113]
+title = "service number 113 \u20AC"
+active = true
+id = 100113
+hex_id = 0x000071
+rating = 113.125
+created = 2026-12-15T01:02:03.113Z
+ports = [8113, 9113, 10113]
+nested = { enabled = true, values = [[113, 114], [115]], note = 'literal 113' }
+
+[service114]
+title = "service number 114 \u20AC"
+active = false
+id = 100114
+hex_id = 0x000072
+rating = 114.125
+created = 2026-12-15T01:02:03.114Z
+ports = [8114, 9114, 10114]
+nested = { enabled = true, values = [[114, 115], [116]], note = 'literal 114' }
+
+[service115]
+title = "service number 115 \u20AC"
+active = true
+id = 100115
+hex_id = 0x000073
+rating = 115.125
+created = 2026-12-15T01:02:03.115Z
+ports = [8115, 9115, 10115]
+nested = { enabled = true, values = [[115, 116], [117]], note = 'literal 115' }
+
+[service116]
+title = "service number 116 \u20AC"
+active = false
+id = 100116
+hex_id = 0x000074
+rating = 116.125
+created = 2026-12-15T01:02:03.116Z
+ports = [8116, 9116, 10116]
+nested = { enabled = true, values = [[116, 117], [118]], note = 'literal 116' }
+
+[service117]
+title = "service number 117 \u20AC"
+active = true
+id = 100117
+hex_id = 0x000075
+rating = 117.125
+created = 2026-12-15T01:02:03.117Z
+ports = [8117, 9117, 10117]
+nested = { enabled = true, values = [[117, 118], [119]], note = 'literal 117' }
+
+[service118]
+title = "service number 118 \u20AC"
+active = false
+id = 100118
+hex_id = 0x000076
+rating = 118.125
+created = 2026-12-15T01:02:03.118Z
+ports = [8118, 9118, 10118]
+nested = { enabled = true, values = [[118, 119], [120]], note = 'literal 118' }
+
+[service119]
+title = "service number 119 \u20AC"
+active = true
+id = 100119
+hex_id = 0x000077
+rating = 119.125
+created = 2026-12-15T01:02:03.119Z
+ports = [8119, 9119, 10119]
+nested = { enabled = true, values = [[119, 120], [121]], note = 'literal 119' }
+
+[service120]
+title = "service number 120 \u20AC"
+active = false
+id = 100120
+hex_id = 0x000078
+rating = 120.125
+created = 2026-12-15T01:02:03.120Z
+ports = [8120, 9120, 10120]
+nested = { enabled = true, values = [[120, 121], [122]], note = 'literal 120' }
+
+[service121]
+title = "service number 121 \u20AC"
+active = true
+id = 100121
+hex_id = 0x000079
+rating = 121.125
+created = 2026-12-15T01:02:03.121Z
+ports = [8121, 9121, 10121]
+nested = { enabled = true, values = [[121, 122], [123]], note = 'literal 121' }
+
+[service122]
+title = "service number 122 \u20AC"
+active = false
+id = 100122
+hex_id = 0x00007A
+rating = 122.125
+created = 2026-12-15T01:02:03.122Z
+ports = [8122, 9122, 10122]
+nested = { enabled = true, values = [[122, 123], [124]], note = 'literal 122' }
+
+[service123]
+title = "service number 123 \u20AC"
+active = true
+id = 100123
+hex_id = 0x00007B
+rating = 123.125
+created = 2026-12-15T01:02:03.123Z
+ports = [8123, 9123, 10123]
+nested = { enabled = true, values = [[123, 124], [125]], note = 'literal 123' }
+
+[service124]
+title = "service number 124 \u20AC"
+active = false
+id = 100124
+hex_id = 0x00007C
+rating = 124.125
+created = 2026-12-15T01:02:03.124Z
+ports = [8124, 9124, 10124]
+nested = { enabled = true, values = [[124, 125], [126]], note = 'literal 124' }
+
+[service125]
+title = "service number 125 \u20AC"
+active = true
+id = 100125
+hex_id = 0x00007D
+rating = 125.125
+created = 2026-12-15T01:02:03.125Z
+ports = [8125, 9125, 10125]
+nested = { enabled = true, values = [[125, 126], [127]], note = 'literal 125' }
+
+[service126]
+title = "service number 126 \u20AC"
+active = false
+id = 100126
+hex_id = 0x00007E
+rating = 126.125
+created = 2026-12-15T01:02:03.126Z
+ports = [8126, 9126, 10126]
+nested = { enabled = true, values = [[126, 127], [128]], note = 'literal 126' }
+
+[service127]
+title = "service number 127 \u20AC"
+active = true
+id = 100127
+hex_id = 0x00007F
+rating = 127.125
+created = 2026-12-15T01:02:03.127Z
+ports = [8127, 9127, 10127]
+nested = { enabled = true, values = [[127, 128], [129]], note = 'literal 127' }
+
+[service128]
+title = "service number 128 \u20AC"
+active = false
+id = 100128
+hex_id = 0x000080
+rating = 128.125
+created = 2026-12-15T01:02:03.128Z
+ports = [8128, 9128, 10128]
+nested = { enabled = true, values = [[128, 129], [130]], note = 'literal 128' }
+
+[service129]
+title = "service number 129 \u20AC"
+active = true
+id = 100129
+hex_id = 0x000081
+rating = 129.125
+created = 2026-12-15T01:02:03.129Z
+ports = [8129, 9129, 10129]
+nested = { enabled = true, values = [[129, 130], [131]], note = 'literal 129' }
+
+[service130]
+title = "service number 130 \u20AC"
+active = false
+id = 100130
+hex_id = 0x000082
+rating = 130.125
+created = 2026-12-15T01:02:03.130Z
+ports = [8130, 9130, 10130]
+nested = { enabled = true, values = [[130, 131], [132]], note = 'literal 130' }
+
+[service131]
+title = "service number 131 \u20AC"
+active = true
+id = 100131
+hex_id = 0x000083
+rating = 131.125
+created = 2026-12-15T01:02:03.131Z
+ports = [8131, 9131, 10131]
+nested = { enabled = true, values = [[131, 132], [133]], note = 'literal 131' }
+
+[service132]
+title = "service number 132 \u20AC"
+active = false
+id = 100132
+hex_id = 0x000084
+rating = 132.125
+created = 2026-12-15T01:02:03.132Z
+ports = [8132, 9132, 10132]
+nested = { enabled = true, values = [[132, 133], [134]], note = 'literal 132' }
+
+[service133]
+title = "service number 133 \u20AC"
+active = true
+id = 100133
+hex_id = 0x000085
+rating = 133.125
+created = 2026-12-15T01:02:03.133Z
+ports = [8133, 9133, 10133]
+nested = { enabled = true, values = [[133, 134], [135]], note = 'literal 133' }
+
+[service134]
+title = "service number 134 \u20AC"
+active = false
+id = 100134
+hex_id = 0x000086
+rating = 134.125
+created = 2026-12-15T01:02:03.134Z
+ports = [8134, 9134, 10134]
+nested = { enabled = true, values = [[134, 135], [136]], note = 'literal 134' }
+
+[service135]
+title = "service number 135 \u20AC"
+active = true
+id = 100135
+hex_id = 0x000087
+rating = 135.125
+created = 2026-12-15T01:02:03.135Z
+ports = [8135, 9135, 10135]
+nested = { enabled = true, values = [[135, 136], [137]], note = 'literal 135' }
+
+[service136]
+title = "service number 136 \u20AC"
+active = false
+id = 100136
+hex_id = 0x000088
+rating = 136.125
+created = 2026-12-15T01:02:03.136Z
+ports = [8136, 9136, 10136]
+nested = { enabled = true, values = [[136, 137], [138]], note = 'literal 136' }
+
+[service137]
+title = "service number 137 \u20AC"
+active = true
+id = 100137
+hex_id = 0x000089
+rating = 137.125
+created = 2026-12-15T01:02:03.137Z
+ports = [8137, 9137, 10137]
+nested = { enabled = true, values = [[137, 138], [139]], note = 'literal 137' }
+
+[service138]
+title = "service number 138 \u20AC"
+active = false
+id = 100138
+hex_id = 0x00008A
+rating = 138.125
+created = 2026-12-15T01:02:03.138Z
+ports = [8138, 9138, 10138]
+nested = { enabled = true, values = [[138, 139], [140]], note = 'literal 138' }
+
+[service139]
+title = "service number 139 \u20AC"
+active = true
+id = 100139
+hex_id = 0x00008B
+rating = 139.125
+created = 2026-12-15T01:02:03.139Z
+ports = [8139, 9139, 10139]
+nested = { enabled = true, values = [[139, 140], [141]], note = 'literal 139' }
+
+[service140]
+title = "service number 140 \u20AC"
+active = false
+id = 100140
+hex_id = 0x00008C
+rating = 140.125
+created = 2026-12-15T01:02:03.140Z
+ports = [8140, 9140, 10140]
+nested = { enabled = true, values = [[140, 141], [142]], note = 'literal 140' }
+
+[service141]
+title = "service number 141 \u20AC"
+active = true
+id = 100141
+hex_id = 0x00008D
+rating = 141.125
+created = 2026-12-15T01:02:03.141Z
+ports = [8141, 9141, 10141]
+nested = { enabled = true, values = [[141, 142], [143]], note = 'literal 141' }
+
+[service142]
+title = "service number 142 \u20AC"
+active = false
+id = 100142
+hex_id = 0x00008E
+rating = 142.125
+created = 2026-12-15T01:02:03.142Z
+ports = [8142, 9142, 10142]
+nested = { enabled = true, values = [[142, 143], [144]], note = 'literal 142' }
+
+[service143]
+title = "service number 143 \u20AC"
+active = true
+id = 100143
+hex_id = 0x00008F
+rating = 143.125
+created = 2026-12-15T01:02:03.143Z
+ports = [8143, 9143, 10143]
+nested = { enabled = true, values = [[143, 144], [145]], note = 'literal 143' }
+
+[service144]
+title = "service number 144 \u20AC"
+active = false
+id = 100144
+hex_id = 0x000090
+rating = 144.125
+created = 2026-12-15T01:02:03.144Z
+ports = [8144, 9144, 10144]
+nested = { enabled = true, values = [[144, 145], [146]], note = 'literal 144' }
+
+[service145]
+title = "service number 145 \u20AC"
+active = true
+id = 100145
+hex_id = 0x000091
+rating = 145.125
+created = 2026-12-15T01:02:03.145Z
+ports = [8145, 9145, 10145]
+nested = { enabled = true, values = [[145, 146], [147]], note = 'literal 145' }
+
+[service146]
+title = "service number 146 \u20AC"
+active = false
+id = 100146
+hex_id = 0x000092
+rating = 146.125
+created = 2026-12-15T01:02:03.146Z
+ports = [8146, 9146, 10146]
+nested = { enabled = true, values = [[146, 147], [148]], note = 'literal 146' }
+
+[service147]
+title = "service number 147 \u20AC"
+active = true
+id = 100147
+hex_id = 0x000093
+rating = 147.125
+created = 2026-12-15T01:02:03.147Z
+ports = [8147, 9147, 10147]
+nested = { enabled = true, values = [[147, 148], [149]], note = 'literal 147' }
+
+[service148]
+title = "service number 148 \u20AC"
+active = false
+id = 100148
+hex_id = 0x000094
+rating = 148.125
+created = 2026-12-15T01:02:03.148Z
+ports = [8148, 9148, 10148]
+nested = { enabled = true, values = [[148, 149], [150]], note = 'literal 148' }
+
+[service149]
+title = "service number 149 \u20AC"
+active = true
+id = 100149
+hex_id = 0x000095
+rating = 149.125
+created = 2026-12-15T01:02:03.149Z
+ports = [8149, 9149, 10149]
+nested = { enabled = true, values = [[149, 150], [151]], note = 'literal 149' }
+
+[service150]
+title = "service number 150 \u20AC"
+active = false
+id = 100150
+hex_id = 0x000096
+rating = 150.125
+created = 2026-12-15T01:02:03.150Z
+ports = [8150, 9150, 10150]
+nested = { enabled = true, values = [[150, 151], [152]], note = 'literal 150' }
+
+[service151]
+title = "service number 151 \u20AC"
+active = true
+id = 100151
+hex_id = 0x000097
+rating = 151.125
+created = 2026-12-15T01:02:03.151Z
+ports = [8151, 9151, 10151]
+nested = { enabled = true, values = [[151, 152], [153]], note = 'literal 151' }
+
+[service152]
+title = "service number 152 \u20AC"
+active = false
+id = 100152
+hex_id = 0x000098
+rating = 152.125
+created = 2026-12-15T01:02:03.152Z
+ports = [8152, 9152, 10152]
+nested = { enabled = true, values = [[152, 153], [154]], note = 'literal 152' }
+
+[service153]
+title = "service number 153 \u20AC"
+active = true
+id = 100153
+hex_id = 0x000099
+rating = 153.125
+created = 2026-12-15T01:02:03.153Z
+ports = [8153, 9153, 10153]
+nested = { enabled = true, values = [[153, 154], [155]], note = 'literal 153' }
+
+[service154]
+title = "service number 154 \u20AC"
+active = false
+id = 100154
+hex_id = 0x00009A
+rating = 154.125
+created = 2026-12-15T01:02:03.154Z
+ports = [8154, 9154, 10154]
+nested = { enabled = true, values = [[154, 155], [156]], note = 'literal 154' }
+
+[service155]
+title = "service number 155 \u20AC"
+active = true
+id = 100155
+hex_id = 0x00009B
+rating = 155.125
+created = 2026-12-15T01:02:03.155Z
+ports = [8155, 9155, 10155]
+nested = { enabled = true, values = [[155, 156], [157]], note = 'literal 155' }
+
+[service156]
+title = "service number 156 \u20AC"
+active = false
+id = 100156
+hex_id = 0x00009C
+rating = 156.125
+created = 2026-12-15T01:02:03.156Z
+ports = [8156, 9156, 10156]
+nested = { enabled = true, values = [[156, 157], [158]], note = 'literal 156' }
+
+[service157]
+title = "service number 157 \u20AC"
+active = true
+id = 100157
+hex_id = 0x00009D
+rating = 157.125
+created = 2026-12-15T01:02:03.157Z
+ports = [8157, 9157, 10157]
+nested = { enabled = true, values = [[157, 158], [159]], note = 'literal 157' }
+
+[service158]
+title = "service number 158 \u20AC"
+active = false
+id = 100158
+hex_id = 0x00009E
+rating = 158.125
+created = 2026-12-15T01:02:03.158Z
+ports = [8158, 9158, 10158]
+nested = { enabled = true, values = [[158, 159], [160]], note = 'literal 158' }
+
+[service159]
+title = "service number 159 \u20AC"
+active = true
+id = 100159
+hex_id = 0x00009F
+rating = 159.125
+created = 2026-12-15T01:02:03.159Z
+ports = [8159, 9159, 10159]
+nested = { enabled = true, values = [[159, 160], [161]], note = 'literal 159' }
+
+[service160]
+title = "service number 160 \u20AC"
+active = false
+id = 100160
+hex_id = 0x0000A0
+rating = 160.125
+created = 2026-12-15T01:02:03.160Z
+ports = [8160, 9160, 10160]
+nested = { enabled = true, values = [[160, 161], [162]], note = 'literal 160' }
+
+[service161]
+title = "service number 161 \u20AC"
+active = true
+id = 100161
+hex_id = 0x0000A1
+rating = 161.125
+created = 2026-12-15T01:02:03.161Z
+ports = [8161, 9161, 10161]
+nested = { enabled = true, values = [[161, 162], [163]], note = 'literal 161' }
+
+[service162]
+title = "service number 162 \u20AC"
+active = false
+id = 100162
+hex_id = 0x0000A2
+rating = 162.125
+created = 2026-12-15T01:02:03.162Z
+ports = [8162, 9162, 10162]
+nested = { enabled = true, values = [[162, 163], [164]], note = 'literal 162' }
+
+[service163]
+title = "service number 163 \u20AC"
+active = true
+id = 100163
+hex_id = 0x0000A3
+rating = 163.125
+created = 2026-12-15T01:02:03.163Z
+ports = [8163, 9163, 10163]
+nested = { enabled = true, values = [[163, 164], [165]], note = 'literal 163' }
+
+[service164]
+title = "service number 164 \u20AC"
+active = false
+id = 100164
+hex_id = 0x0000A4
+rating = 164.125
+created = 2026-12-15T01:02:03.164Z
+ports = [8164, 9164, 10164]
+nested = { enabled = true, values = [[164, 165], [166]], note = 'literal 164' }
+
+[service165]
+title = "service number 165 \u20AC"
+active = true
+id = 100165
+hex_id = 0x0000A5
+rating = 165.125
+created = 2026-12-15T01:02:03.165Z
+ports = [8165, 9165, 10165]
+nested = { enabled = true, values = [[165, 166], [167]], note = 'literal 165' }
+
+[service166]
+title = "service number 166 \u20AC"
+active = false
+id = 100166
+hex_id = 0x0000A6
+rating = 166.125
+created = 2026-12-15T01:02:03.166Z
+ports = [8166, 9166, 10166]
+nested = { enabled = true, values = [[166, 167], [168]], note = 'literal 166' }
+
+[service167]
+title = "service number 167 \u20AC"
+active = true
+id = 100167
+hex_id = 0x0000A7
+rating = 167.125
+created = 2026-12-15T01:02:03.167Z
+ports = [8167, 9167, 10167]
+nested = { enabled = true, values = [[167, 168], [169]], note = 'literal 167' }
+
+[service168]
+title = "service number 168 \u20AC"
+active = false
+id = 100168
+hex_id = 0x0000A8
+rating = 168.125
+created = 2026-12-15T01:02:03.168Z
+ports = [8168, 9168, 10168]
+nested = { enabled = true, values = [[168, 169], [170]], note = 'literal 168' }
+
+[service169]
+title = "service number 169 \u20AC"
+active = true
+id = 100169
+hex_id = 0x0000A9
+rating = 169.125
+created = 2026-12-15T01:02:03.169Z
+ports = [8169, 9169, 10169]
+nested = { enabled = true, values = [[169, 170], [171]], note = 'literal 169' }
+
+[service170]
+title = "service number 170 \u20AC"
+active = false
+id = 100170
+hex_id = 0x0000AA
+rating = 170.125
+created = 2026-12-15T01:02:03.170Z
+ports = [8170, 9170, 10170]
+nested = { enabled = true, values = [[170, 171], [172]], note = 'literal 170' }
+
+[service171]
+title = "service number 171 \u20AC"
+active = true
+id = 100171
+hex_id = 0x0000AB
+rating = 171.125
+created = 2026-12-15T01:02:03.171Z
+ports = [8171, 9171, 10171]
+nested = { enabled = true, values = [[171, 172], [173]], note = 'literal 171' }
+
+[service172]
+title = "service number 172 \u20AC"
+active = false
+id = 100172
+hex_id = 0x0000AC
+rating = 172.125
+created = 2026-12-15T01:02:03.172Z
+ports = [8172, 9172, 10172]
+nested = { enabled = true, values = [[172, 173], [174]], note = 'literal 172' }
+
+[service173]
+title = "service number 173 \u20AC"
+active = true
+id = 100173
+hex_id = 0x0000AD
+rating = 173.125
+created = 2026-12-15T01:02:03.173Z
+ports = [8173, 9173, 10173]
+nested = { enabled = true, values = [[173, 174], [175]], note = 'literal 173' }
+
+[service174]
+title = "service number 174 \u20AC"
+active = false
+id = 100174
+hex_id = 0x0000AE
+rating = 174.125
+created = 2026-12-15T01:02:03.174Z
+ports = [8174, 9174, 10174]
+nested = { enabled = true, values = [[174, 175], [176]], note = 'literal 174' }
+
+[service175]
+title = "service number 175 \u20AC"
+active = true
+id = 100175
+hex_id = 0x0000AF
+rating = 175.125
+created = 2026-12-15T01:02:03.175Z
+ports = [8175, 9175, 10175]
+nested = { enabled = true, values = [[175, 176], [177]], note = 'literal 175' }
+
+[service176]
+title = "service number 176 \u20AC"
+active = false
+id = 100176
+hex_id = 0x0000B0
+rating = 176.125
+created = 2026-12-15T01:02:03.176Z
+ports = [8176, 9176, 10176]
+nested = { enabled = true, values = [[176, 177], [178]], note = 'literal 176' }
+
+[service177]
+title = "service number 177 \u20AC"
+active = true
+id = 100177
+hex_id = 0x0000B1
+rating = 177.125
+created = 2026-12-15T01:02:03.177Z
+ports = [8177, 9177, 10177]
+nested = { enabled = true, values = [[177, 178], [179]], note = 'literal 177' }
+
+[service178]
+title = "service number 178 \u20AC"
+active = false
+id = 100178
+hex_id = 0x0000B2
+rating = 178.125
+created = 2026-12-15T01:02:03.178Z
+ports = [8178, 9178, 10178]
+nested = { enabled = true, values = [[178, 179], [180]], note = 'literal 178' }
+
+[service179]
+title = "service number 179 \u20AC"
+active = true
+id = 100179
+hex_id = 0x0000B3
+rating = 179.125
+created = 2026-12-15T01:02:03.179Z
+ports = [8179, 9179, 10179]
+nested = { enabled = true, values = [[179, 180], [181]], note = 'literal 179' }
+

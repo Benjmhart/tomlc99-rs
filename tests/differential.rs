@@ -1,0 +1,54 @@
+#![forbid(unsafe_code)]
+
+mod common;
+use common::compare;
+
+#[test]
+fn differential_all_bundled_stdex_documents() {
+    let mut inputs = Vec::new();
+    for entry in std::fs::read_dir("upstream/stdex").unwrap() {
+        let path = entry.unwrap().path();
+        if path.extension().and_then(|value| value.to_str()) == Some("toml") {
+            inputs.push(std::fs::read(path).unwrap());
+        }
+    }
+    compare(&inputs);
+}
+
+#[test]
+fn differential_curated_toml_and_malformed_inputs() {
+    let cases: &[&[u8]] = &[
+        b"", b"# comment\n", b"a = 1\n", b"a=0xdeadBEEF\n", b"a=0o755\n", b"a=0b1010\n",
+        b"a = 1_000_000\n", b"a = 01\n", b"a = 9223372036854775808\n", b"a = +1.5\n",
+        b"a = 1e2\n", b"a = inf\n", b"a = -NaN\n", b"a = 1e999\n", b"a = true\n", b"a = false\n",
+        b"a = 'literal\\n'\n", b"a = \"hello\\nworld\"\n", b"a = \"\\u20AC\"\n",
+        b"a = \"\\uabcd\"\n", b"a = \"\\uD800\"\n", b"a = \"unterminated\n",
+        b"a = '''\nmultiline\n'''\n", b"a = \"\"\"\nhello\\nworld\"\"\"\n",
+        b"a = 1979-05-27\n", b"a = 07:32:00\n", b"a = 1979-05-27T07:32:00.123Z\n",
+        b"a = 1979-05-27 07:32:00+05:30\n", b"a = 1979-05-27T99:99:99Z\n",
+        b"a = []\n", b"a = [1,2,3,]\n", b"a = [1,\"mixed\",[2],{x=3}]\n",
+        b"a = { x = 1, y = { z = 2 } }\n", b"a = { x = 1, }\n", b"a = {x=1\n}\n",
+        b"physical.color = \"orange\"\nphysical.shape = \"round\"\n",
+        b"[a.b.c]\nx=1\n[a.b]\ny=2\n", b"[a]\nx=1\n[a]\n", b"a=1\na=2\n",
+        b"[[products]]\nname=\"Hammer\"\n[[products]]\nname=\"Nail\"\n[products.details]\ncolor=\"gray\"\n",
+        b"fruits=[]\n[[fruits]]\n", b"[fruit.physical]\ncolor=\"red\"\n[[fruit]]\nname=\"apple\"\n",
+        b"a = \xff\n", b"a = '\xff'\n", b"a = '\x01'\n", b"a = \"\x01\"\n",
+        b"a=1\0a=2\n", b"a = [1\n", b"a = {x=1\n", b"[a.b.c\nx=1\n",
+    ];
+    let inputs: Vec<Vec<u8>> = cases.iter().map(|case| case.to_vec()).collect();
+    compare(&inputs);
+}
+
+#[test]
+fn differential_extra_upstream_documents() {
+    let inputs: Vec<Vec<u8>> = [
+        "upstream/test1/extra/array_of_tables.toml",
+        "upstream/test1/extra/inline_array.toml",
+        "upstream/test1/extra/inline_table.toml",
+        "upstream/sample.toml",
+    ]
+    .iter()
+    .map(|path| std::fs::read(path).unwrap())
+    .collect();
+    compare(&inputs);
+}
