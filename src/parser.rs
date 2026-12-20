@@ -649,7 +649,7 @@ impl<'a> Parser<'a> {
                         let table = current_table_mut(root, &current);
                         let array = &table.arrays.iter().find(|entry| entry.0 == key).unwrap().1;
                         if array.kind != ArrayKind::Tables || array.items.is_empty() {
-                            return Err(Error::new(token.line, "array mismatch"));
+                            return Err(Error::new(0, "internal error"));
                         }
                         array.items.len() - 1
                     };

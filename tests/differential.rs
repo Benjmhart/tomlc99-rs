@@ -77,6 +77,9 @@ fn differential_integer_and_float_edges_match_c() {
         b"f = 0.0e5\n",
         b"f = 1e-999\n",
         b"f = 1e-320\n",
+        b"a = [1]\n[a.j]\n",
+        b"a = [[1]]\n[a.j]\n",
+        b"a = [[{x=1}]]\n[a.j]\ny=0\n",
     ];
     let inputs: Vec<Vec<u8>> = cases.iter().map(|case| case.to_vec()).collect();
     compare(&inputs);
