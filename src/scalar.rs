@@ -88,7 +88,9 @@ pub fn parse_int(raw: &[u8]) -> Option<i64> {
     }
     let sign_length = usize::from(matches!(output.first(), Some(b'+' | b'-')));
     if output.len() == sign_length {
-        return Some(0);
+        // C's toml_rtoi only returns 0 for a bare "0" (or a base prefix with
+        // no digits, e.g. "0x"); a lone sign never parses as zero.
+        return if sign_length == 0 { Some(0) } else { None };
     }
     let text = std::str::from_utf8(&output).ok()?;
     let (sign, digits) = match text.as_bytes()[0] {

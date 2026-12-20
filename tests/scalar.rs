@@ -77,9 +77,9 @@ fn integers_cover_bases_underscores_signs_and_limits() {
         (b"0b1010_0101", 0b1010_0101),
         (b"9223372036854775807", i64::MAX),
         (b"-9223372036854775808", i64::MIN),
-        // Observable strtoll quirks retained by tomlc99.
+        // Observable strtoll quirks retained by tomlc99: a base prefix with
+        // no digits (or an empty string) is 0, but a lone sign is invalid.
         (b"", 0),
-        (b"+", 0),
         (b"0x", 0),
         (b"0x_dead", 0xdead),
     ] {
@@ -91,6 +91,8 @@ fn integers_cover_bases_underscores_signs_and_limits() {
         b"_1",
         b"1_",
         b"1__0",
+        b"+",
+        b"-",
         b"9223372036854775808",
         b"-9223372036854775809",
         b"0y10",
