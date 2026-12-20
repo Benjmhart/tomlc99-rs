@@ -66,6 +66,11 @@ fn differential_integer_and_float_edges_match_c() {
         b"a = 0b\n",
         b"a = -0x\n",
         b"a = _\n",
+        b"f = 0e6\n",
+        b"f = 0e-999\n",
+        b"f = 0.0e5\n",
+        b"f = 1e-999\n",
+        b"f = 1e-320\n",
     ];
     let inputs: Vec<Vec<u8>> = cases.iter().map(|case| case.to_vec()).collect();
     compare(&inputs);

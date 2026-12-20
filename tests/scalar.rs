@@ -118,6 +118,10 @@ fn floats_cover_specials_exponents_and_validation() {
     }
     assert!(parse_float(b"nan").unwrap().is_nan());
     assert!(parse_float(b"-NaN").unwrap().is_nan());
+    // Zero with an exponent is still exactly zero, not underflow.
+    assert_eq!(parse_float(b"0e6"), Some(0.0));
+    assert_eq!(parse_float(b"0e-999"), Some(0.0));
+    assert_eq!(parse_float(b"0.0e5"), Some(0.0));
     for raw in [
         &b"01.0"[..],
         b".5",

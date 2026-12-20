@@ -168,8 +168,10 @@ pub(crate) fn parse_float_normalized(raw: &[u8]) -> Option<(f64, Vec<u8>)> {
         }
     } else {
         let parsed = text.parse::<f64>().ok()?;
+        let mantissa = text.split(['e', 'E']).next().unwrap_or(text);
+        let nonzero_mantissa = mantissa.bytes().any(|byte| matches!(byte, b'1'..=b'9'));
         if !parsed.is_finite()
-            || (parsed == 0.0 && text.bytes().any(|byte| matches!(byte, b'1'..=b'9')))
+            || (parsed == 0.0 && nonzero_mantissa)
             || (parsed != 0.0 && parsed.abs() < f64::MIN_POSITIVE)
         {
             return None;
