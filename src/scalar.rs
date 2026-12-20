@@ -81,7 +81,21 @@ pub fn parse_int(raw: &[u8]) -> Option<i64> {
             }
             continue;
         }
-        output.push(byte);
+        let valid_digit = match base {
+            2 => matches!(byte, b'0' | b'1'),
+            8 => matches!(byte, b'0'..=b'7'),
+            10 => byte.is_ascii_digit(),
+            16 => byte.is_ascii_hexdigit(),
+            _ => false,
+        };
+        // strtoll accepts one sign, and only before any digits; a leading sign
+        // is handled above, so here it may only appear right after a base
+        // prefix (e.g. `0x+1`), never as a second sign.
+        if valid_digit || (matches!(byte, b'+' | b'-') && output.is_empty()) {
+            output.push(byte);
+        } else {
+            return None;
+        }
     }
     if output.len() >= 100 {
         return None;

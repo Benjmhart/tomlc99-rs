@@ -82,6 +82,10 @@ fn integers_cover_bases_underscores_signs_and_limits() {
         (b"", 0),
         (b"0x", 0),
         (b"0x_dead", 0xdead),
+        (b"0x+1", 1),
+        (b"0x-1", -1),
+        (b"0b+1", 1),
+        (b"0o+7", 7),
     ] {
         assert_eq!(parse_int(raw), Some(expected), "{raw:?}");
     }
@@ -93,6 +97,9 @@ fn integers_cover_bases_underscores_signs_and_limits() {
         b"1__0",
         b"+",
         b"-",
+        b"--0",
+        b"+-0",
+        b"1+2",
         b"9223372036854775808",
         b"-9223372036854775809",
         b"0y10",
