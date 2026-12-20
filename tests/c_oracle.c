@@ -111,6 +111,7 @@ static void print_hex(const Buffer *b) {
 }
 int main(void) {
     char *line = NULL; size_t cap = 0; ssize_t got;
+    setvbuf(stdout, NULL, _IOLBF, 0);
     while ((got = getline(&line, &cap, stdin)) >= 0) {
         size_t length; unsigned char *input; char errbuf[256]; toml_table_t *root;
         while (got > 0 && (line[got - 1] == '\n' || line[got - 1] == '\r')) line[--got] = 0;
