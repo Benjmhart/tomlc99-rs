@@ -97,6 +97,11 @@ fn duplicate_and_readonly_errors_are_reported_with_lines() {
     let internal = parse("a = [1\n").unwrap_err();
     assert_eq!(internal.line, 0);
     assert_eq!(internal.message, "internal error");
+    // Selecting a sub-table under a value/array array also hits tomlc99's
+    // e_internal path, so the line is zero here too.
+    let internal = parse("a = [1]\n[a.j]\n").unwrap_err();
+    assert_eq!(internal.line, 0);
+    assert_eq!(internal.message, "internal error");
 }
 
 #[test]

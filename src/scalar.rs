@@ -39,14 +39,70 @@ pub fn parse_bool(raw: &[u8]) -> Option<bool> {
     }
 }
 
+/// Emulate `strtoll(buf, &endp, base)` with full-consumption checking, the
+/// way tomlc99's `toml_rtoi` uses it after stripping the leading sign, a
+/// `0x`/`0o`/`0b` prefix, and underscores. `base` is 10, 16, 8, or 2.
+fn parse_strtoll(buf: &[u8], base: u32) -> Option<i128> {
+    let mut source = buf;
+    let mut sign = 1i128;
+    if let Some(first) = source.first() {
+        match first {
+            b'+' => {
+                sign = 1;
+                source = &source[1..];
+            }
+            b'-' => {
+                sign = -1;
+                source = &source[1..];
+            }
+            _ => {}
+        }
+    }
+    if source.is_empty() {
+        // strtoll("") == 0 and the end pointer is at the NUL, so toml_rtoi
+        // accepts it; a lone sign leaves the end pointer at the sign instead.
+        return if matches!(buf.first(), Some(b'+' | b'-')) {
+            None
+        } else {
+            Some(0)
+        };
+    }
+    // strtoll with base 16 accepts an optional "0x"/"0X" prefix; base 8's
+    // optional leading zero is just an octal digit and needs no special case.
+    // A prefix with no digits after it is not a conversion, so strtoll leaves
+    // the end pointer at the start and toml_rtoi rejects it.
+    if base == 16 && source.first() == Some(&b'0') && matches!(source.get(1), Some(b'x' | b'X')) {
+        source = &source[2..];
+        if source.is_empty() {
+            return None;
+        }
+    }
+    let mut value = 0i128;
+    for byte in source {
+        let digit = match byte {
+            b'0'..=b'9' => i128::from(byte - b'0'),
+            b'a'..=b'f' => i128::from(byte - b'a' + 10),
+            b'A'..=b'F' => i128::from(byte - b'A' + 10),
+            _ => return None,
+        };
+        if digit >= i128::from(base) {
+            return None;
+        }
+        value = value
+            .checked_mul(i128::from(base))?
+            .checked_add(digit)?;
+    }
+    Some(sign * value)
+}
+
 pub fn parse_int(raw: &[u8]) -> Option<i64> {
     if raw.len() >= 100 {
         return None;
     }
     let mut source = raw;
-    let mut output = Vec::with_capacity(raw.len());
+    let mut buf = Vec::with_capacity(raw.len());
     if matches!(source.first(), Some(b'+' | b'-')) {
-        output.push(source[0]);
+        buf.push(source[0]);
         source = &source[1..];
     }
     if source.first() == Some(&b'_') {
@@ -81,38 +137,21 @@ pub fn parse_int(raw: &[u8]) -> Option<i64> {
             }
             continue;
         }
-        output.push(byte);
+        buf.push(byte);
     }
-    if output.len() >= 100 {
+    if buf.len() >= 100 {
         return None;
     }
-    let sign_length = usize::from(matches!(output.first(), Some(b'+' | b'-')));
-    if output.len() == sign_length {
-        return Some(0);
-    }
-    let text = std::str::from_utf8(&output).ok()?;
-    let (sign, digits) = match text.as_bytes()[0] {
-        b'+' => (1i128, &text[1..]),
-        b'-' => (-1i128, &text[1..]),
-        _ => (1i128, text),
-    };
-    if digits.is_empty() {
-        return Some(0);
-    }
-    let magnitude = i128::from_str_radix(digits, base).ok()?;
-    let signed = sign * magnitude;
-    if signed < i64::MIN as i128 || signed > i64::MAX as i128 {
+    let value = parse_strtoll(&buf, base)?;
+    if value < i64::MIN as i128 || value > i64::MAX as i128 {
         None
     } else {
-        Some(signed as i64)
+        Some(value as i64)
     }
 }
 
 /// Parse a float and also return the underscore-free spelling used by toml_rtod_ex.
 pub(crate) fn parse_float_normalized(raw: &[u8]) -> Option<(f64, Vec<u8>)> {
-    if raw.len() >= 100 {
-        return None;
-    }
     let mut source = raw;
     let mut output = Vec::with_capacity(raw.len());
     if matches!(source.first(), Some(b'+' | b'-')) {
@@ -166,8 +205,10 @@ pub(crate) fn parse_float_normalized(raw: &[u8]) -> Option<(f64, Vec<u8>)> {
         }
     } else {
         let parsed = text.parse::<f64>().ok()?;
+        let mantissa = text.split(['e', 'E']).next().unwrap_or(text);
+        let nonzero_mantissa = mantissa.bytes().any(|byte| matches!(byte, b'1'..=b'9'));
         if !parsed.is_finite()
-            || (parsed == 0.0 && text.bytes().any(|byte| matches!(byte, b'1'..=b'9')))
+            || (parsed == 0.0 && nonzero_mantissa)
             || (parsed != 0.0 && parsed.abs() < f64::MIN_POSITIVE)
         {
             return None;

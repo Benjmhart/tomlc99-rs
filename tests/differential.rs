@@ -52,3 +52,39 @@ fn differential_extra_upstream_documents() {
     .collect();
     compare(&inputs);
 }
+
+#[test]
+fn differential_integer_and_float_edges_match_c() {
+    // Differential fuzzing found that the Rust port parsed a lone `-`/`+`
+    // value as integer 0, while tomlc99's toml_rtoi rejects it (null).
+    let cases: &[&[u8]] = &[
+        b"a = -\n",
+        b"a = +\n",
+        b"a = -0\n",
+        b"a = 0x\n",
+        b"a = 0o\n",
+        b"a = 0b\n",
+        b"a = -0x\n",
+        b"a = _\n",
+        b"a = --0\n",
+        b"a = +-0\n",
+        b"a = 0x+1\n",
+        b"a = 0x-1\n",
+        b"a = 0b+1\n",
+        b"a = 0o+7\n",
+        b"a = 0x0x1\n",
+        b"a = 0x-0x1\n",
+        b"a = 0x0x\n",
+        b"f = 0e6\n",
+        b"f = 0e-999\n",
+        b"f = 0.0e5\n",
+        b"f = 1e-999\n",
+        b"f = 1e-320\n",
+        b"f = 1_999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999_0\n",
+        b"a = [1]\n[a.j]\n",
+        b"a = [[1]]\n[a.j]\n",
+        b"a = [[{x=1}]]\n[a.j]\ny=0\n",
+    ];
+    let inputs: Vec<Vec<u8>> = cases.iter().map(|case| case.to_vec()).collect();
+    compare(&inputs);
+}

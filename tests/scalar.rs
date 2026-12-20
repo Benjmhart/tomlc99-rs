@@ -77,11 +77,19 @@ fn integers_cover_bases_underscores_signs_and_limits() {
         (b"0b1010_0101", 0b1010_0101),
         (b"9223372036854775807", i64::MAX),
         (b"-9223372036854775808", i64::MIN),
-        // Observable strtoll quirks retained by tomlc99.
+        // Observable strtoll quirks retained by tomlc99: a base prefix with
+        // no digits (or an empty string) is 0, but a lone sign is invalid.
         (b"", 0),
-        (b"+", 0),
         (b"0x", 0),
         (b"0x_dead", 0xdead),
+        (b"0x+1", 1),
+        (b"0x-1", -1),
+        (b"0b+1", 1),
+        (b"0o+7", 7),
+        (b"0x0x1", 1),
+        (b"0x-0x1", -1),
+        (b"0x+0x1", 1),
+        (b"0x0X1", 1),
     ] {
         assert_eq!(parse_int(raw), Some(expected), "{raw:?}");
     }
@@ -91,6 +99,12 @@ fn integers_cover_bases_underscores_signs_and_limits() {
         b"_1",
         b"1_",
         b"1__0",
+        b"+",
+        b"-",
+        b"--0",
+        b"+-0",
+        b"1+2",
+        b"0x0x",
         b"9223372036854775808",
         b"-9223372036854775809",
         b"0y10",
@@ -116,6 +130,15 @@ fn floats_cover_specials_exponents_and_validation() {
     }
     assert!(parse_float(b"nan").unwrap().is_nan());
     assert!(parse_float(b"-NaN").unwrap().is_nan());
+    // Zero with an exponent is still exactly zero, not underflow.
+    assert_eq!(parse_float(b"0e6"), Some(0.0));
+    assert_eq!(parse_float(b"0e-999"), Some(0.0));
+    assert_eq!(parse_float(b"0.0e5"), Some(0.0));
+    // A 100-byte value whose underscores shrink below the C oracle's 100-byte
+    // buffer is still a float; the length limit applies after stripping.
+    let long = format!("1_{}_0", "9".repeat(96));
+    assert_eq!(long.len(), 100);
+    assert_eq!(parse_float(long.as_bytes()), Some(2e97));
     for raw in [
         &b"01.0"[..],
         b".5",
