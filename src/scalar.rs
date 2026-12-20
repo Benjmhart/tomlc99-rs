@@ -152,9 +152,6 @@ pub fn parse_int(raw: &[u8]) -> Option<i64> {
 
 /// Parse a float and also return the underscore-free spelling used by toml_rtod_ex.
 pub(crate) fn parse_float_normalized(raw: &[u8]) -> Option<(f64, Vec<u8>)> {
-    if raw.len() >= 100 {
-        return None;
-    }
     let mut source = raw;
     let mut output = Vec::with_capacity(raw.len());
     if matches!(source.first(), Some(b'+' | b'-')) {

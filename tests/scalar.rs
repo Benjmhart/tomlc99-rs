@@ -134,6 +134,11 @@ fn floats_cover_specials_exponents_and_validation() {
     assert_eq!(parse_float(b"0e6"), Some(0.0));
     assert_eq!(parse_float(b"0e-999"), Some(0.0));
     assert_eq!(parse_float(b"0.0e5"), Some(0.0));
+    // A 100-byte value whose underscores shrink below the C oracle's 100-byte
+    // buffer is still a float; the length limit applies after stripping.
+    let long = format!("1_{}_0", "9".repeat(96));
+    assert_eq!(long.len(), 100);
+    assert_eq!(parse_float(long.as_bytes()), Some(2e97));
     for raw in [
         &b"01.0"[..],
         b".5",
