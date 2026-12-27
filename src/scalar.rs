@@ -192,7 +192,11 @@ pub(crate) fn parse_float_normalized(raw: &[u8]) -> Option<(f64, Vec<u8>)> {
     let special = matches!(unsigned, "inf" | "infinity" | "nan");
     let value = if special {
         if unsigned == "nan" {
-            f64::NAN
+            if lowercase.starts_with('-') {
+                -f64::NAN
+            } else {
+                f64::NAN
+            }
         } else if lowercase.starts_with('-') {
             f64::NEG_INFINITY
         } else {
