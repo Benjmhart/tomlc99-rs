@@ -39,11 +39,30 @@ pub fn parse_bool(raw: &[u8]) -> Option<bool> {
     }
 }
 
+fn is_c_space(byte: u8) -> bool {
+    matches!(byte, b' ' | b'\t' | b'\n' | 0x0b | 0x0c | b'\r')
+}
+
 /// Emulate `strtoll(buf, &endp, base)` with full-consumption checking, the
 /// way tomlc99's `toml_rtoi` uses it after stripping the leading sign, a
-/// `0x`/`0o`/`0b` prefix, and underscores. `base` is 10, 16, 8, or 2.
-fn parse_strtoll(buf: &[u8], base: u32) -> Option<i128> {
+/// `0x`/`0o`/`0b` prefix, and underscores. `base` is 0, 16, 8, or 2.
+fn parse_strtoll(buf: &[u8], mut base: u32) -> Option<i128> {
+    if buf.is_empty() {
+        // strtoll("") == 0 and leaves endp at the NUL, so toml_rtoi accepts it.
+        return Some(0);
+    }
     let mut source = buf;
+    while let Some(&first) = source.first() {
+        if is_c_space(first) {
+            source = &source[1..];
+        } else {
+            break;
+        }
+    }
+    if source.is_empty() {
+        // Whitespace-only input leaves endp at buf (not NUL), so toml_rtoi rejects it.
+        return None;
+    }
     let mut sign = 1i128;
     if let Some(first) = source.first() {
         match first {
@@ -59,19 +78,24 @@ fn parse_strtoll(buf: &[u8], base: u32) -> Option<i128> {
         }
     }
     if source.is_empty() {
-        // strtoll("") == 0 and the end pointer is at the NUL, so toml_rtoi
-        // accepts it; a lone sign leaves the end pointer at the sign instead.
-        return if matches!(buf.first(), Some(b'+' | b'-')) {
-            None
-        } else {
-            Some(0)
-        };
+        return None;
     }
-    // strtoll with base 16 accepts an optional "0x"/"0X" prefix; base 8's
-    // optional leading zero is just an octal digit and needs no special case.
-    // A prefix with no digits after it is not a conversion, so strtoll leaves
-    // the end pointer at the start and toml_rtoi rejects it.
-    if base == 16 && source.first() == Some(&b'0') && matches!(source.get(1), Some(b'x' | b'X')) {
+    if base == 0 {
+        if source.first() == Some(&b'0') && matches!(source.get(1), Some(b'x' | b'X')) {
+            base = 16;
+            source = &source[2..];
+            if source.is_empty() {
+                return None;
+            }
+        } else if source.first() == Some(&b'0') {
+            base = 8;
+        } else {
+            base = 10;
+        }
+    } else if base == 16
+        && source.first() == Some(&b'0')
+        && matches!(source.get(1), Some(b'x' | b'X'))
+    {
         source = &source[2..];
         if source.is_empty() {
             return None;
@@ -103,7 +127,7 @@ pub fn parse_int(raw: &[u8]) -> Option<i64> {
     if source.first() == Some(&b'_') {
         return None;
     }
-    let mut base = 10;
+    let mut base = 0;
     if source.first() == Some(&b'0') {
         match source.get(1) {
             Some(b'x') => {
