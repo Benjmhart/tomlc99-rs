@@ -174,8 +174,6 @@ static void push_scalar_results(Buffer *b, const char *raw) {
     push_str(b, ",dx=");
     if (0 == toml_rtod_ex(raw, &dxval, dbuf, (int)sizeof(dbuf))) {
         push_u64_hex(b, double_bits(dxval));
-        push_char(b, ':');
-        push_hex_cstr(b, dbuf);
     } else {
         push_str(b, "none");
     }
@@ -221,8 +219,6 @@ static void push_datum_in(Buffer *b, const toml_table_t *tab, const char *key) {
         char dbuf[100];
         if (0 == toml_rtod_ex(toml_raw_in(tab, key), &dxval, dbuf, (int)sizeof(dbuf))) {
             push_u64_hex(b, double_bits(dxval));
-            push_char(b, ':');
-            push_hex_cstr(b, dbuf);
         } else {
             push_str(b, "none");
         }
@@ -272,8 +268,6 @@ static void push_datum_at(Buffer *b, const toml_array_t *arr, int idx) {
         char dbuf[100];
         if (0 == toml_rtod_ex(toml_raw_at(arr, idx), &dxval, dbuf, (int)sizeof(dbuf))) {
             push_u64_hex(b, double_bits(dxval));
-            push_char(b, ':');
-            push_hex_cstr(b, dbuf);
         } else {
             push_str(b, "none");
         }

@@ -184,13 +184,8 @@ pub fn format_raw_dump(raw: &RawValue) -> String {
     let _ = write!(
         out,
         ",dx={}",
-        raw.to_float().map_or_else(
-            || "none".into(),
-            |v| {
-                let norm = normalize_float_spelling(raw.raw()).unwrap_or_default();
-                format!("{:016x}:{}", v.to_bits(), hex(&norm))
-            }
-        )
+        raw.to_float()
+            .map_or_else(|| "none".into(), |v| format!("{:016x}", v.to_bits()))
     );
     let _ = write!(
         out,
@@ -200,16 +195,6 @@ pub fn format_raw_dump(raw: &RawValue) -> String {
             .map_or_else(|| "none".into(), format_timestamp_dump)
     );
     out
-}
-
-fn normalize_float_spelling(raw: &[u8]) -> Option<Vec<u8>> {
-    let mut out = Vec::with_capacity(raw.len());
-    for &b in raw {
-        if b != b'_' {
-            out.push(b);
-        }
-    }
-    Some(out)
 }
 
 pub fn format_scalar_direct_dump(raw: &[u8]) -> String {
@@ -234,13 +219,7 @@ pub fn format_scalar_direct_dump(raw: &[u8]) -> String {
     let _ = write!(
         out,
         ",dx={}",
-        parse_float(raw).map_or_else(
-            || "none".into(),
-            |v| {
-                let norm = normalize_float_spelling(raw).unwrap_or_default();
-                format!("{:016x}:{}", v.to_bits(), hex(&norm))
-            }
-        )
+        parse_float(raw).map_or_else(|| "none".into(), |v| format!("{:016x}", v.to_bits()))
     );
     let _ = write!(
         out,
@@ -323,13 +302,6 @@ pub fn format_array_dump(array: &Array) -> String {
 
 pub fn format_document_dump(doc: &Document) -> String {
     format_table_dump(doc.root())
-}
-
-pub fn format_rust_parse_result(res: Result<Document, tomlc99_rs::Error>) -> (bool, String) {
-    match res {
-        Ok(doc) => (true, format_document_dump(&doc)),
-        Err(err) => (false, format!("{} {}", err.line, err)),
-    }
 }
 
 pub fn parse_c_result(line: &str) -> Result<String, (usize, String)> {
