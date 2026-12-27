@@ -167,8 +167,7 @@ pub fn format_raw_dump(raw: &RawValue) -> String {
     let _ = write!(
         out,
         ",b={}",
-        raw.to_bool()
-            .map_or_else(|| "none".into(), |v| if v { "1" } else { "0" }.into())
+        raw.to_bool().map_or("none", |v| if v { "1" } else { "0" })
     );
     let _ = write!(
         out,
@@ -220,7 +219,7 @@ pub fn format_scalar_direct_dump(raw: &[u8]) -> String {
     let _ = write!(
         out,
         ",b={}",
-        parse_bool(raw).map_or_else(|| "none".into(), |v| if v { "1" } else { "0" }.into())
+        parse_bool(raw).map_or("none", |v| if v { "1" } else { "0" })
     );
     let _ = write!(
         out,
