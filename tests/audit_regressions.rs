@@ -207,3 +207,39 @@ fn regress_parse_int_strtoll_whitespace_and_base0() {
     }
     assert!(failures.is_empty(), "{}", failures.join("\n---\n"));
 }
+
+#[test]
+fn regress_parse_float_hex_huge_exponent_no_overflow() {
+    let cases: &[&[u8]] = &[
+        b" 0x10p99999999999999999999",
+        b" 0x0.1p-99999999999999999999",
+        b" -0x10p+99999999999999999999",
+        b" -0x0.1p-99999999999999999999",
+        b" 0x10p-99999999999999999999",
+        b" 0x0.1p99999999999999999999",
+    ];
+    let queries: Vec<String> = cases.iter().map(|c| format!("S {}", hex(c))).collect();
+    let c_lines = run_oracle_lines(&queries);
+    let mut failures = Vec::new();
+    for (case, c_line) in cases.iter().zip(&c_lines) {
+        let c_dump = parse_c_scalar_line(c_line);
+        let r_dump = format_scalar_direct_dump(case);
+        if r_dump != c_dump {
+            failures.push(format!(
+                "raw={case:?} hex={}: C={c_dump} Rust={r_dump}",
+                hex(case)
+            ));
+        }
+    }
+    assert!(failures.is_empty(), "{}", failures.join("\n---\n"));
+    assert!(
+        tomlc99_rs::RawValue::new(b" 0x10p99999999999999999999".to_vec())
+            .to_float()
+            .is_none()
+    );
+    assert!(
+        tomlc99_rs::RawValue::new(b" 0x0.1p-99999999999999999999".to_vec())
+            .to_float()
+            .is_none()
+    );
+}
