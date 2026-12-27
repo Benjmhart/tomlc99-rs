@@ -31,22 +31,6 @@ const EXPECTED_TOTAL: usize = DOC_STRUCTURED
 
 const MAX_INPUT_DURATION: Duration = Duration::from_secs(1);
 
-#[derive(Default, Debug)]
-struct SkipCounts {
-    nul_in_scalar_api: usize,
-}
-
-impl SkipCounts {
-    fn assert_bounded(&self, total: usize) {
-        let limit = total / 50; // < 2%
-        assert!(
-            self.nul_in_scalar_api < limit,
-            "skip reason nul_in_scalar_api={} >= 2% of {total}",
-            self.nul_in_scalar_api
-        );
-    }
-}
-
 struct Rng(u64);
 
 impl Rng {
@@ -114,8 +98,191 @@ fn gen_key_bytes(rng: &mut Rng) -> Vec<u8> {
     }
 }
 
+fn gen_hex_float_scalar(rng: &mut Rng) -> Vec<u8> {
+    let ws = *rng.pick(&[
+        &b" "[..],
+        b"\t",
+        b"\x0b",
+        b"\x0c",
+        b"\r",
+        b"\n",
+        b" \t",
+        b" ",
+        b"",
+    ]);
+    let sign = *rng.pick(&[&b""[..], b"+", b"-"]);
+    let prefix = if rng.next_bool() { b"0x" } else { b"0X" };
+    let p_ch = if rng.next_bool() { 'p' } else { 'P' };
+    let body = match rng.below(4) {
+        0 => {
+            // Random hex mantissa with optional dot surrounded by ASCII decimal digits
+            // so inputs pass both the C dot check and exercise hex float parsing.
+            let hex_digits = b"0123456789abcdefABCDEF";
+            let dec_digits = b"0123456789";
+            let mut m = String::new();
+            if rng.next_bool() {
+                let int_len = 1 + rng.below(8);
+                for i in 0..int_len {
+                    let ch = if i == int_len - 1 {
+                        *rng.pick(dec_digits)
+                    } else {
+                        *rng.pick(hex_digits)
+                    };
+                    m.push(ch as char);
+                }
+                if rng.below(3) != 0 {
+                    m.push('.');
+                    let frac_len = 1 + rng.below(10);
+                    for i in 0..frac_len {
+                        let ch = if i == 0 {
+                            *rng.pick(dec_digits)
+                        } else {
+                            *rng.pick(hex_digits)
+                        };
+                        m.push(ch as char);
+                    }
+                }
+            } else {
+                let len = 1 + rng.below(18);
+                for _ in 0..len {
+                    m.push(*rng.pick(hex_digits) as char);
+                }
+            }
+            let exp = (rng.below(2105) as i64) - 1078;
+            let exp_sign = if exp >= 0 && rng.next_bool() { "+" } else { "" };
+            format!("{m}{p_ch}{exp_sign}{exp}")
+        }
+        1 => {
+            // Exact round-to-nearest-even ties (53 significand bits + guard bit 1, sticky 0).
+            let mid = rng.next_u64() & 0x0000_ffff_ffff_ffff;
+            let lsb = rng.below(16);
+            let exp = (rng.below(1900) as i64) - 950;
+            if rng.next_bool() {
+                format!("1{mid:012x}{lsb:x}8{p_ch}{exp}")
+            } else {
+                format!("1.{mid:012x}{lsb:x}8{p_ch}{exp}")
+            }
+        }
+        2 => {
+            // Subnormal and min-normal boundary range (-1075..=-1022).
+            let pick = rng.below(4);
+            if pick == 0 {
+                let tail = *rng.pick(&["7", "8", "9", "f"]);
+                format!("1fffffffffffff{tail}{p_ch}-1079")
+            } else if pick == 1 {
+                let tail = *rng.pick(&["e", "f"]);
+                format!("1ffffffffffff{tail}{p_ch}-1075")
+            } else {
+                let exp = -1075 + rng.below(54) as i64;
+                let nib = 1 + rng.below(15);
+                format!("{nib:x}{p_ch}{exp}")
+            }
+        }
+        _ => {
+            // Huge positive and negative exponents to stress overflow saturation.
+            let mant = *rng.pick(&["10", "0.1", "1", "f"]);
+            let esign = if rng.next_bool() {
+                if rng.next_bool() { "+" } else { "" }
+            } else {
+                "-"
+            };
+            let mag = *rng.pick(&["99999999999999999999", "10000000000000000000"]);
+            format!("{mant}{p_ch}{esign}{mag}")
+        }
+    };
+    let mut out = Vec::with_capacity(ws.len() + sign.len() + prefix.len() + body.len());
+    out.extend_from_slice(ws);
+    out.extend_from_slice(sign);
+    out.extend_from_slice(prefix);
+    out.extend_from_slice(body.as_bytes());
+    out
+}
+
+fn gen_nan_payload_scalar(rng: &mut Rng) -> Vec<u8> {
+    let ws = *rng.pick(&[&b""[..], b" ", b"\t", b"\x0b"]);
+    let sign = *rng.pick(&[&b""[..], b"+", b"-"]);
+    let name = *rng.pick(&[&b"nan"[..], b"NaN", b"NAN"]);
+    let tag = match rng.below(6) {
+        0 => format!("{}", rng.next_u64()),
+        1 => format!("{}", rng.next_u64() as u128 + u64::MAX as u128),
+        2 => {
+            let v = if rng.next_bool() {
+                rng.next_u64()
+            } else {
+                rng.below(0o10000) as u64
+            };
+            format!("0{v:o}")
+        }
+        3 => {
+            let px = if rng.next_bool() { "0x" } else { "0X" };
+            let v = match rng.below(4) {
+                0 => rng.next_u64(),
+                1 => 0x0004_0000_0000_0000 | (rng.next_u64() & 0x0003_ffff_ffff_ffff),
+                2 => 0x0007_ffff_ffff_ffff,
+                _ => 0x0008_0000_0000_0000 | rng.next_u64(),
+            };
+            format!("{px}{v:x}")
+        }
+        4 => (*rng.pick(&["", "0", "08", "078", "0x", "12a", "abc_1"])).to_owned(),
+        _ => {
+            let digits = rng.below(8);
+            format!("0x{:x}", (rng.next_u64() >> (64 - (digits + 1) * 4)))
+        }
+    };
+    let mut out = Vec::new();
+    out.extend_from_slice(ws);
+    out.extend_from_slice(sign);
+    out.extend_from_slice(name);
+    out.push(b'(');
+    out.extend_from_slice(tag.as_bytes());
+    out.push(b')');
+    out
+}
+
+fn gen_leading_zero_int_scalar(rng: &mut Rng) -> Vec<u8> {
+    let ws = *rng.pick(&[&b" "[..], b"\t", b"\x0b", b"\x0c", b"\r", b"\n"]);
+    let sign = *rng.pick(&[&b""[..], b"+", b"-"]);
+    let body = match rng.below(4) {
+        0 => {
+            // Leading-zero octal integer under base = 0.
+            let len = 1 + rng.below(18);
+            let mut s = String::from("0");
+            for _ in 0..len {
+                s.push((b'0' + rng.below(8) as u8) as char);
+            }
+            s
+        }
+        1 => {
+            // Leading-zero invalid octal (contains 8 or 9).
+            format!("0{}8{}", rng.below(100), rng.below(10))
+        }
+        2 => {
+            // Whitespace + optional sign + 0x/0X hex integer.
+            let px = if rng.next_bool() { "0x" } else { "0X" };
+            format!("{px}{:x}", rng.next_u64())
+        }
+        _ => {
+            // Base prefix followed by whitespace and digits.
+            let px = *rng.pick(&["0x", "0o", "0b"]);
+            let inner_ws = *rng.pick(&[" ", "\t", "\x0b"]);
+            match px {
+                "0b" => format!("{px}{inner_ws}{:b}", rng.below(0x10000)),
+                "0o" => format!("{px}{inner_ws}{:o}", rng.below(0x100000)),
+                _ => format!("{px}{inner_ws}{:x}", rng.below(0x100000)),
+            }
+        }
+    };
+    let mut out = Vec::new();
+    if rng.below(4) != 0 {
+        out.extend_from_slice(ws);
+    }
+    out.extend_from_slice(sign);
+    out.extend_from_slice(body.as_bytes());
+    out
+}
+
 fn gen_scalar_bytes(rng: &mut Rng) -> Vec<u8> {
-    match rng.below(24) {
+    match rng.below(27) {
         0 => b"true".to_vec(),
         1 => b"false".to_vec(),
         2 => format!("{}", rng.next_u64() as i64).into_bytes(),
@@ -179,6 +346,8 @@ fn gen_scalar_bytes(rng: &mut Rng) -> Vec<u8> {
                 b"1e-999",
                 b"1e-320",
                 b"2.2250738585072014e-308",
+                b"2.2250738585072012e-308",
+                b"-2.225073858507201259e-308",
                 b"2.2250738585072011e-308",
                 b"2.2250738585072009e-308",
                 b"1.7976931348623157e+308",
@@ -302,6 +471,9 @@ fn gen_scalar_bytes(rng: &mut Rng) -> Vec<u8> {
             rng.below(100)
         )
         .into_bytes(),
+        23 => gen_hex_float_scalar(rng),
+        24 => gen_nan_payload_scalar(rng),
+        25 => gen_leading_zero_int_scalar(rng),
         _ => {
             let len = rng.below(5);
             let chars = b"0123456789abcdefABCDEFxXoObBpPeE+-_.,:TtZz'\"\\ \t";
@@ -616,6 +788,8 @@ fn mutate_bytes_nul_free(rng: &mut Rng, base: &[u8]) -> Vec<u8> {
     buf
 }
 
+/// Direct scalar inputs are generated NUL-free because the C `toml_rto*` API
+/// takes NUL-terminated C strings. Every generated input is compared against C.
 fn gen_scalar_api_input(rng: &mut Rng) -> Vec<u8> {
     if rng.below(5) == 0 {
         let len = rng.below(128);
@@ -699,7 +873,6 @@ fn audit_differential_fuzz_50k_matches_c() {
         .spawn(|| {
             let start_all = Instant::now();
             let mut rng = Rng(SEED);
-            let skips = SkipCounts::default();
             let mut parse_str_checked = 0usize;
             let mut non_utf8_bytes_only = 0usize;
             let mut total_cases = 0usize;
@@ -827,7 +1000,8 @@ fn audit_differential_fuzz_50k_matches_c() {
             }
             let _ = std::fs::remove_file(&tmp_path);
 
-            // 3. Direct scalar conversions vs toml_rto*
+            // 3. Direct scalar conversions vs toml_rto* (NUL-free inputs because
+            // C's toml_rto* functions take NUL-terminated C strings).
             let scalar_inputs: Vec<Vec<u8>> = (0..SCALAR_CASES)
                 .map(|_| gen_scalar_api_input(&mut rng))
                 .collect();
@@ -898,12 +1072,11 @@ fn audit_differential_fuzz_50k_matches_c() {
                  doc_deep={DOC_DEEP} file={FILE_CASES} scalar={SCALAR_CASES} \
                  utf8={UTF8_CASES} ucs={UCS_CASES}) \
                  parse_str_checked={parse_str_checked} non_utf8_bytes_only={non_utf8_bytes_only} \
-                 skips={skips:?} elapsed={:?}",
+                 elapsed={:?}",
                 start_all.elapsed()
             );
             assert_eq!(total_cases, EXPECTED_TOTAL);
             assert!(total_cases >= 50_000);
-            skips.assert_bounded(total_cases);
             assert!(
                 failures.is_empty(),
                 "audit_differential found divergences (showing up to {max_failures}):\n{}",
