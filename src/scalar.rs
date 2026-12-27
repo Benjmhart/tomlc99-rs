@@ -254,6 +254,14 @@ pub fn parse_string(raw: &[u8]) -> Option<Vec<u8>> {
 }
 
 pub(crate) fn normalize_string(source: &[u8], basic: bool, multiline: bool) -> Option<Vec<u8>> {
+    normalize_string_err(source, basic, multiline).ok()
+}
+
+pub(crate) fn normalize_string_err(
+    source: &[u8],
+    basic: bool,
+    multiline: bool,
+) -> Result<Vec<u8>, String> {
     let mut output = Vec::with_capacity(source.len());
     let mut cursor = 0;
     while cursor < source.len() {
@@ -263,13 +271,13 @@ pub(crate) fn normalize_string(source: &[u8], basic: bool, multiline: bool) -> O
             if (byte <= 8 || (10..=31).contains(&byte) || byte == 127)
                 && !(multiline && matches!(byte, b'\r' | b'\n'))
             {
-                return None;
+                return Err(format!("invalid char U+{byte:04x}"));
             }
             output.push(byte);
             continue;
         }
         if cursor >= source.len() {
-            return None;
+            return Err("last backslash is invalid".into());
         }
         if multiline {
             let mut lookahead = cursor;
@@ -290,16 +298,20 @@ pub(crate) fn normalize_string(source: &[u8], basic: bool, multiline: bool) -> O
                 let digits = if escaped == b'u' { 4 } else { 8 };
                 let mut code = 0i64;
                 for _ in 0..digits {
-                    let digit = *source.get(cursor)?;
+                    let Some(&digit) = source.get(cursor) else {
+                        return Err(format!("\\{} expects {digits} hex chars", escaped as char));
+                    };
                     cursor += 1;
                     let value = match digit {
                         b'0'..=b'9' => digit - b'0',
                         b'A'..=b'F' => digit - b'A' + 10,
-                        _ => return None,
+                        _ => return Err("invalid hex chars for \\u or \\U".into()),
                     };
                     code = code * 16 + value as i64;
                 }
-                output.extend_from_slice(&ucs_to_utf8(code)?);
+                let encoded =
+                    ucs_to_utf8(code).ok_or_else(|| "illegal ucs code in \\u or \\U".to_owned())?;
+                output.extend_from_slice(&encoded);
             }
             b'b' => output.push(8),
             b't' => output.push(9),
@@ -308,10 +320,10 @@ pub(crate) fn normalize_string(source: &[u8], basic: bool, multiline: bool) -> O
             b'r' => output.push(13),
             b'"' => output.push(b'"'),
             b'\\' => output.push(b'\\'),
-            _ => return None,
+            _ => return Err(format!("illegal escape char \\{}", escaped as char)),
         }
     }
-    Some(output)
+    Ok(output)
 }
 
 pub fn parse_timestamp(raw: &[u8]) -> Option<Timestamp> {

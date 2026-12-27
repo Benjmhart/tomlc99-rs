@@ -1,4 +1,4 @@
-use crate::scalar::{normalize_string, scan_date, scan_time};
+use crate::scalar::{normalize_string_err, scan_date, scan_time};
 use crate::{Array, ArrayItem, ArrayKind, Document, RawValue, ScalarType, Table};
 use std::error::Error as StdError;
 use std::fmt;
@@ -457,8 +457,8 @@ impl<'a> Parser<'a> {
             if quote == b'\'' {
                 raw[start..end].to_vec()
             } else {
-                normalize_string(&raw[start..end], true, triple)
-                    .ok_or_else(|| Error::new(token.line, "invalid string key"))?
+                normalize_string_err(&raw[start..end], true, triple)
+                    .map_err(|message| Error::new(token.line, message))?
             }
         } else {
             if !raw
