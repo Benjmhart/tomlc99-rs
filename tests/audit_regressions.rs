@@ -65,3 +65,16 @@ fn regress_parse_float_negative_nan_sign_bit() {
     compare_parse_outputs(parse_bytes(&float6), &c_lines[2]).unwrap();
     compare_parse_outputs(parse_bytes(doc_neg_nan), &c_lines[3]).unwrap();
 }
+
+#[test]
+fn regress_normalize_key_truncates_at_nul_before_newline_check() {
+    let input = b"\"\\u0000\\n\" = 1\n";
+    let table_input = b"[a.\"\\u0000\\n\"]\nx = 1\n";
+    let queries = vec![
+        format!("P {}", hex(input)),
+        format!("P {}", hex(table_input)),
+    ];
+    let c_lines = run_oracle_lines(&queries);
+    compare_parse_outputs(parse_bytes(input), &c_lines[0]).unwrap();
+    compare_parse_outputs(parse_bytes(table_input), &c_lines[1]).unwrap();
+}
