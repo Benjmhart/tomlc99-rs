@@ -38,7 +38,7 @@ Keys use upstream order—scalar values, arrays, then tables—and NUL-prefix se
 
 ## Test coverage
 
-Run everything with `cargo test -j 2` or `make test`. There are **38 Rust tests**, all passing on the reference machine.
+Run everything with `cargo test -j 2` or `make test`. There are **40 Rust tests**, all passing on the reference machine.
 
 ### Direct and fixture tests
 
@@ -66,8 +66,8 @@ The oracle transport writes stdin concurrently with stdout collection, avoiding 
 `tests/c_audit_oracle.c` adds a full-API hex-framed oracle exposing `toml_parse`, `toml_parse_file`, table/array metadata and counts, `toml_key_exists`, raw value bytes, enhanced `*_in`/`*_at` typed accessors, IEEE-754 `double` bit patterns via `memcpy`, all eight timestamp fields, full error buffer text, direct `toml_rto*` scalar conversions, and `toml_utf8_to_ucs`/`toml_ucs_to_utf8`:
 
 - `tests/audit_gaps.rs` (6 tests) verifies all 62 sorted `stdex/*.toml` fixtures, extra/curated documents, `parse_file`/`parse_reader`, direct scalar conversions, UTF-8/UCS helpers, and single-byte strings and keys against live C output.
-- `tests/audit_regressions.rs` (8 tests) pins regressions found by the full-API audit against live C output.
-- `tests/audit_differential.rs` (1 test) runs **51,000 fixed-seed differential cases** (structured, mutated, raw, and deep-nested documents, `parse_file`/`parse_reader`, direct scalars, and UTF-8/UCS helpers) with zero skips.
+- `tests/audit_regressions.rs` (10 tests) pins regressions found by the full-API audit against live C output.
+- `tests/audit_differential.rs` (1 test) runs **51,000 fixed-seed differential cases** (structured, mutated, raw, and deep-nested documents, `parse_file`/`parse_reader`, direct scalars including hex floats, `nan(...)` payloads, and leading-zero integers, and UTF-8/UCS helpers), comparing every generated case against live C output. Direct scalar inputs are generated NUL-free because the C `toml_rto*` functions take NUL-terminated C strings.
 
 ## Behavior differences and limits
 
