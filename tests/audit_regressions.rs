@@ -98,6 +98,44 @@ fn regress_normalize_key_error_messages_match_c() {
 }
 
 #[test]
+fn regress_parse_float_strtod_empty_whitespace_nan_payload_and_hex() {
+    let cases: &[&[u8]] = &[
+        b"",
+        b" ",
+        b" 1.5",
+        b"\t1",
+        b"\x0b1",
+        b"\x0c1",
+        b"\r1",
+        b"\n1",
+        b" 0x1p2",
+        b"nan(abc)",
+        b"-nan(abc)",
+        b"nan(1)",
+        b"-nan(0x123)",
+        b"nan()",
+    ];
+    let queries: Vec<String> = cases.iter().map(|c| format!("S {}", hex(c))).collect();
+    let c_lines = run_oracle_lines(&queries);
+    let mut failures = Vec::new();
+    for (case, c_line) in cases.iter().zip(&c_lines) {
+        let c_dump = parse_c_scalar_line(c_line);
+        let r_dump = format_scalar_direct_dump(case);
+        let c_d = c_dump.split(',').find(|f| f.starts_with("d=")).unwrap();
+        let r_d = r_dump.split(',').find(|f| f.starts_with("d=")).unwrap();
+        let c_dx = c_dump.split(',').find(|f| f.starts_with("dx=")).unwrap();
+        let r_dx = r_dump.split(',').find(|f| f.starts_with("dx=")).unwrap();
+        if r_d != c_d || r_dx != c_dx {
+            failures.push(format!(
+                "raw={case:?} hex={}: C=({c_d},{c_dx}) Rust=({r_d},{r_dx})",
+                hex(case)
+            ));
+        }
+    }
+    assert!(failures.is_empty(), "{}", failures.join("\n---\n"));
+}
+
+#[test]
 fn regress_parse_select_closing_bracket_error_lines() {
     let cases: &[&[u8]] = &[
         b"[a.\"\"\"x\\\ny\"\"\"] extra\n",
