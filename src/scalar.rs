@@ -265,7 +265,7 @@ fn parse_hex_float(unsigned: &str, negative: bool) -> Option<f64> {
     let lead_zeros = digits[first_idx].leading_zeros() - 4; // 0..=3 within nibble
     let bit_pos_from_int_start = (first_idx as i64) * 4 + i64::from(lead_zeros);
     let int_bits = (int_part.len() as i64) * 4;
-    let bin_exp = int_bits - 1 - bit_pos_from_int_start + exp;
+    let bin_exp = exp.saturating_add(int_bits - 1 - bit_pos_from_int_start);
     if bin_exp > 1023 {
         return None; // overflow -> ERANGE
     }
