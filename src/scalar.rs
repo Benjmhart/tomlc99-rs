@@ -269,11 +269,36 @@ fn parse_hex_float(unsigned: &str, negative: bool) -> Option<f64> {
     if bin_exp > 1023 {
         return None; // overflow -> ERANGE
     }
+    if bin_exp < -1074 {
+        return None;
+    }
+    let total_bits = (digits.len() as i64) * 4;
     if bin_exp < -1022 {
-        return None; // subnormal / underflow -> ERANGE in glibc strtod
+        // Subnormal range (-1074..=-1023): exact subnormals do not raise ERANGE.
+        let keep = bin_exp + 1075; // 1..=52 significant bits available
+        for pos in (bit_pos_from_int_start + keep)..total_bits {
+            let nib = digits[(pos / 4) as usize];
+            let shift = 3 - (pos % 4);
+            if ((nib >> shift) & 1) != 0 {
+                return None;
+            }
+        }
+        let mut frac_bits = 0u64;
+        for offset in 0..keep {
+            let pos = bit_pos_from_int_start + offset;
+            let bit = if pos < total_bits {
+                let nib = digits[(pos / 4) as usize];
+                let shift = 3 - (pos % 4);
+                (nib >> shift) & 1
+            } else {
+                0
+            };
+            frac_bits = (frac_bits << 1) | u64::from(bit);
+        }
+        let sign_bit = if negative { 1u64 << 63 } else { 0 };
+        return Some(f64::from_bits(sign_bit | frac_bits));
     }
     // Collect top 54 bits (53 significand bits + 1 guard/round bit) + sticky bit.
-    let total_bits = (digits.len() as i64) * 4;
     let mut sig = 0u64;
     let mut sticky = false;
     for offset in 0..54i64 {
