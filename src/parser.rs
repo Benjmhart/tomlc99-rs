@@ -705,17 +705,17 @@ impl<'a> Parser<'a> {
             current.0.push(Segment::Table(last));
         }
         if self.tok.kind != TokenKind::RBracket {
-            return Err(Error::new(line, "expects ]"));
+            return Err(Error::new(self.tok.line, "expects ]"));
         }
         if array_table {
             if self.input.get(self.tok.pos + 1) != Some(&b']') {
-                return Err(Error::new(line, "expects ]]"));
+                return Err(Error::new(self.tok.line, "expects ]]"));
             }
             self.eat(TokenKind::RBracket, true)?;
         }
         self.eat(TokenKind::RBracket, true)?;
         if self.tok.kind != TokenKind::Newline {
-            return Err(Error::new(line, "extra chars after ] or ]]"));
+            return Err(Error::new(self.tok.line, "extra chars after ] or ]]"));
         }
         Ok(current)
     }
