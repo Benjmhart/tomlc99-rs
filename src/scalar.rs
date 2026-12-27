@@ -88,17 +88,12 @@ fn parse_strtoll(buf: &[u8], base: u32) -> Option<i128> {
         if digit >= i128::from(base) {
             return None;
         }
-        value = value
-            .checked_mul(i128::from(base))?
-            .checked_add(digit)?;
+        value = value.checked_mul(i128::from(base))?.checked_add(digit)?;
     }
     Some(sign * value)
 }
 
 pub fn parse_int(raw: &[u8]) -> Option<i64> {
-    if raw.len() >= 100 {
-        return None;
-    }
     let mut source = raw;
     let mut buf = Vec::with_capacity(raw.len());
     if matches!(source.first(), Some(b'+' | b'-')) {
