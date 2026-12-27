@@ -136,6 +136,36 @@ fn regress_parse_float_strtod_empty_whitespace_nan_payload_and_hex() {
 }
 
 #[test]
+fn regress_parse_float_exact_hex_subnormals() {
+    let cases: &[&[u8]] = &[
+        b" 0x1p-1023",
+        b" -0x1p-1023",
+        b" 0x1p-1074",
+        b" -0x1p-1074",
+        b" 0x1ffffffffffffep-1075",
+        b" 0x1p-1075",
+        b" 0x1.8p-1074",
+        b" 0x1fffffffffffffp-1075",
+    ];
+    let queries: Vec<String> = cases.iter().map(|c| format!("S {}", hex(c))).collect();
+    let c_lines = run_oracle_lines(&queries);
+    let mut failures = Vec::new();
+    for (case, c_line) in cases.iter().zip(&c_lines) {
+        let c_dump = parse_c_scalar_line(c_line);
+        let r_dump = format_scalar_direct_dump(case);
+        let c_d = c_dump.split(',').find(|f| f.starts_with("d=")).unwrap();
+        let r_d = r_dump.split(',').find(|f| f.starts_with("d=")).unwrap();
+        if r_d != c_d {
+            failures.push(format!(
+                "raw={case:?} hex={}: C={c_d} Rust={r_d}",
+                hex(case)
+            ));
+        }
+    }
+    assert!(failures.is_empty(), "{}", failures.join("\n---\n"));
+}
+
+#[test]
 fn regress_parse_select_closing_bracket_error_lines() {
     let cases: &[&[u8]] = &[
         b"[a.\"\"\"x\\\ny\"\"\"] extra\n",
