@@ -39,3 +39,29 @@ fn regress_parse_int_length_limit_after_stripping_underscores() {
     compare_parse_outputs(parse_bytes(&doc_bin), &c_lines[2]).unwrap();
     compare_parse_outputs(parse_bytes(&arr_bin), &c_lines[3]).unwrap();
 }
+
+#[test]
+fn regress_parse_float_negative_nan_sign_bit() {
+    let float6 = std::fs::read("upstream/stdex/float6.toml").unwrap();
+    let doc_neg_nan = b"a = -NaN\n";
+    let queries = vec![
+        format!("S {}", hex(b"-nan")),
+        format!("S {}", hex(b"-NaN")),
+        format!("P {}", hex(&float6)),
+        format!("P {}", hex(doc_neg_nan)),
+    ];
+    let c_lines = run_oracle_lines(&queries);
+
+    assert_eq!(
+        format_scalar_direct_dump(b"-nan"),
+        parse_c_scalar_line(&c_lines[0]),
+        "parse_float(-nan) sign bit mismatch"
+    );
+    assert_eq!(
+        format_scalar_direct_dump(b"-NaN"),
+        parse_c_scalar_line(&c_lines[1]),
+        "parse_float(-NaN) sign bit mismatch"
+    );
+    compare_parse_outputs(parse_bytes(&float6), &c_lines[2]).unwrap();
+    compare_parse_outputs(parse_bytes(doc_neg_nan), &c_lines[3]).unwrap();
+}
