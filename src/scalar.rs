@@ -169,6 +169,151 @@ pub fn parse_int(raw: &[u8]) -> Option<i64> {
     }
 }
 
+fn parse_nan_payload(tag: &str) -> u64 {
+    if tag.is_empty() {
+        return 0;
+    }
+    let bytes = tag.as_bytes();
+    let (base, digits) = if bytes.len() >= 2 && bytes[0] == b'0' && matches!(bytes[1], b'x' | b'X')
+    {
+        (16u128, &bytes[2..])
+    } else if bytes[0] == b'0' {
+        (8u128, bytes)
+    } else {
+        (10u128, bytes)
+    };
+    if digits.is_empty() {
+        return 0;
+    }
+    let mut val = 0u64;
+    let mut overflow = false;
+    for &b in digits {
+        let d = match b {
+            b'0'..=b'9' => u64::from(b - b'0'),
+            b'a'..=b'f' => u64::from(b - b'a' + 10),
+            b'A'..=b'F' => u64::from(b - b'A' + 10),
+            _ => return 0,
+        };
+        if u128::from(d) >= base {
+            return 0;
+        }
+        if !overflow {
+            match val.checked_mul(base as u64).and_then(|v| v.checked_add(d)) {
+                Some(next) => val = next,
+                None => {
+                    val = u64::MAX;
+                    overflow = true;
+                }
+            }
+        }
+    }
+    val & 0x0007_ffff_ffff_ffff
+}
+
+fn parse_hex_float(unsigned: &str, negative: bool) -> Option<f64> {
+    let rest = unsigned.strip_prefix("0x")?;
+    let (mantissa, exp_part) = match rest.find('p') {
+        Some(idx) => (&rest[..idx], Some(&rest[idx + 1..])),
+        None => (rest, None),
+    };
+    let (int_part, frac_part) = match mantissa.find('.') {
+        Some(idx) => (&mantissa[..idx], &mantissa[idx + 1..]),
+        None => (mantissa, ""),
+    };
+    let mut digits = Vec::with_capacity(int_part.len() + frac_part.len());
+    for b in int_part.bytes().chain(frac_part.bytes()) {
+        let d = match b {
+            b'0'..=b'9' => b - b'0',
+            b'a'..=b'f' => b - b'a' + 10,
+            _ => return None,
+        };
+        digits.push(d);
+    }
+    if digits.is_empty() {
+        return None;
+    }
+    let mut exp: i64 = 0;
+    if let Some(ep) = exp_part {
+        let (exp_neg, ep_digits) = if let Some(s) = ep.strip_prefix('-') {
+            (true, s)
+        } else if let Some(s) = ep.strip_prefix('+') {
+            (false, s)
+        } else {
+            (false, ep)
+        };
+        if ep_digits.is_empty() || !ep_digits.bytes().all(|b| b.is_ascii_digit()) {
+            return None;
+        }
+        for b in ep_digits.bytes() {
+            exp = exp.saturating_mul(10).saturating_add(i64::from(b - b'0'));
+        }
+        if exp_neg {
+            exp = -exp;
+        }
+    }
+    // Find first nonzero bit to compute unbiased binary exponent.
+    let mut first_nonzero_nib = None;
+    for (i, &d) in digits.iter().enumerate() {
+        if d != 0 {
+            first_nonzero_nib = Some(i);
+            break;
+        }
+    }
+    let Some(first_idx) = first_nonzero_nib else {
+        return Some(if negative { -0.0 } else { 0.0 });
+    };
+    let lead_zeros = digits[first_idx].leading_zeros() - 4; // 0..=3 within nibble
+    let bit_pos_from_int_start = (first_idx as i64) * 4 + i64::from(lead_zeros);
+    let int_bits = (int_part.len() as i64) * 4;
+    let bin_exp = int_bits - 1 - bit_pos_from_int_start + exp;
+    if bin_exp > 1023 {
+        return None; // overflow -> ERANGE
+    }
+    if bin_exp < -1022 {
+        return None; // subnormal / underflow -> ERANGE in glibc strtod
+    }
+    // Collect top 54 bits (53 significand bits + 1 guard/round bit) + sticky bit.
+    let total_bits = (digits.len() as i64) * 4;
+    let mut sig = 0u64;
+    let mut sticky = false;
+    for offset in 0..54i64 {
+        let pos = bit_pos_from_int_start + offset;
+        let bit = if pos < total_bits {
+            let nib = digits[(pos / 4) as usize];
+            let shift = 3 - (pos % 4);
+            (nib >> shift) & 1
+        } else {
+            0
+        };
+        sig = (sig << 1) | u64::from(bit);
+    }
+    for pos in (bit_pos_from_int_start + 54)..total_bits {
+        let nib = digits[(pos / 4) as usize];
+        let shift = 3 - (pos % 4);
+        if ((nib >> shift) & 1) != 0 {
+            sticky = true;
+            break;
+        }
+    }
+    let mut mant = sig >> 1; // 53 bits with implicit leading 1 at bit 52
+    let round_bit = (sig & 1) != 0;
+    if round_bit && (sticky || (mant & 1) != 0) {
+        mant += 1;
+    }
+    let mut final_exp = bin_exp;
+    if mant >= (1u64 << 53) {
+        mant >>= 1;
+        final_exp += 1;
+        if final_exp > 1023 {
+            return None;
+        }
+    }
+    let sign_bit = if negative { 1u64 << 63 } else { 0 };
+    let exp_bits = ((final_exp + 1023) as u64) << 52;
+    let frac_bits = mant & ((1u64 << 52) - 1);
+    Some(f64::from_bits(sign_bit | exp_bits | frac_bits))
+}
+
 /// Parse a float and also return the underscore-free spelling used by toml_rtod_ex.
 pub(crate) fn parse_float_normalized(raw: &[u8]) -> Option<(f64, Vec<u8>)> {
     let mut source = raw;
@@ -210,22 +355,52 @@ pub(crate) fn parse_float_normalized(raw: &[u8]) -> Option<(f64, Vec<u8>)> {
     if output.len() >= 100 {
         return None;
     }
-    let text = std::str::from_utf8(&output).ok()?;
+    if output.is_empty() {
+        return Some((0.0, output));
+    }
+    let mut trimmed = output.as_slice();
+    while let Some(&first) = trimmed.first() {
+        if is_c_space(first) {
+            trimmed = &trimmed[1..];
+        } else {
+            break;
+        }
+    }
+    if trimmed.is_empty() {
+        return None;
+    }
+    let text = std::str::from_utf8(trimmed).ok()?;
     let lowercase = text.to_ascii_lowercase();
-    let unsigned = lowercase.strip_prefix(['+', '-']).unwrap_or(&lowercase);
-    let special = matches!(unsigned, "inf" | "infinity" | "nan");
-    let value = if special {
-        if unsigned == "nan" {
-            if lowercase.starts_with('-') {
-                -f64::NAN
-            } else {
-                f64::NAN
-            }
-        } else if lowercase.starts_with('-') {
+    let (negative, unsigned) = if let Some(rest) = lowercase.strip_prefix('-') {
+        (true, rest)
+    } else if let Some(rest) = lowercase.strip_prefix('+') {
+        (false, rest)
+    } else {
+        (false, lowercase.as_str())
+    };
+    let value = if matches!(unsigned, "inf" | "infinity") {
+        if negative {
             f64::NEG_INFINITY
         } else {
             f64::INFINITY
         }
+    } else if unsigned == "nan" {
+        if negative { -f64::NAN } else { f64::NAN }
+    } else if let Some(inner) = unsigned
+        .strip_prefix("nan(")
+        .and_then(|s| s.strip_suffix(')'))
+    {
+        if !inner
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || b == b'_')
+        {
+            return None;
+        }
+        let payload = parse_nan_payload(inner);
+        let sign_bit = if negative { 1u64 << 63 } else { 0 };
+        f64::from_bits(sign_bit | 0x7ff8_0000_0000_0000 | payload)
+    } else if unsigned.starts_with("0x") {
+        parse_hex_float(unsigned, negative)?
     } else {
         let parsed = text.parse::<f64>().ok()?;
         let mantissa = text.split(['e', 'E']).next().unwrap_or(text);
