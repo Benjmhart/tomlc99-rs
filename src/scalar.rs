@@ -274,7 +274,32 @@ fn parse_hex_float(unsigned: &str, negative: bool) -> Option<f64> {
     }
     let total_bits = (digits.len() as i64) * 4;
     if bin_exp < -1022 {
-        // Subnormal range (-1074..=-1023): exact subnormals do not raise ERANGE.
+        // Subnormal range (-1074..=-1023): values >= 2^-1022 - 2^-1076 round to
+        // MIN_POSITIVE without ERANGE; smaller exact subnormals also succeed.
+        if bin_exp == -1023 {
+            let mut all_top_54_set = true;
+            for offset in 0..54i64 {
+                let pos = bit_pos_from_int_start + offset;
+                let bit = if pos < total_bits {
+                    let nib = digits[(pos / 4) as usize];
+                    let shift = 3 - (pos % 4);
+                    (nib >> shift) & 1
+                } else {
+                    0
+                };
+                if bit == 0 {
+                    all_top_54_set = false;
+                    break;
+                }
+            }
+            if all_top_54_set {
+                return Some(if negative {
+                    -f64::MIN_POSITIVE
+                } else {
+                    f64::MIN_POSITIVE
+                });
+            }
+        }
         let keep = bin_exp + 1075; // 1..=52 significant bits available
         for pos in (bit_pos_from_int_start + keep)..total_bits {
             let nib = digits[(pos / 4) as usize];
@@ -337,6 +362,72 @@ fn parse_hex_float(unsigned: &str, negative: bool) -> Option<f64> {
     let exp_bits = ((final_exp + 1023) as u64) << 52;
     let frac_bits = mant & ((1u64 << 52) - 1);
     Some(f64::from_bits(sign_bit | exp_bits | frac_bits))
+}
+
+fn decimal_below_min_normal_threshold(unsigned: &str) -> bool {
+    // First 100 decimal digits of 2^-1022 - 2^-1076 (which has 769 exact digits,
+    // with nonzero digits beyond position 100), so any < 100-byte input compares
+    // strictly and identically against this prefix.
+    const THRESH_DIGITS: &[u8; 100] = b"2225073858507201259573821257020768020077017763406988739288376763306013328417497570685406341460323054";
+
+    let (mantissa, exp_str) = match unsigned.split_once('e') {
+        Some((m, e)) => (m, Some(e)),
+        None => (unsigned, None),
+    };
+    let mut exp10: i64 = 0;
+    if let Some(ep) = exp_str {
+        let (exp_neg, ep_digits) = if let Some(s) = ep.strip_prefix('-') {
+            (true, s)
+        } else if let Some(s) = ep.strip_prefix('+') {
+            (false, s)
+        } else {
+            (false, ep)
+        };
+        for b in ep_digits.bytes() {
+            exp10 = exp10.saturating_mul(10).saturating_add(i64::from(b - b'0'));
+        }
+        if exp_neg {
+            exp10 = -exp10;
+        }
+    }
+    let mut sig = Vec::with_capacity(mantissa.len());
+    let mut seen_dot = false;
+    let mut started = false;
+    for b in mantissa.bytes() {
+        if b == b'.' {
+            seen_dot = true;
+        } else if b.is_ascii_digit() {
+            if !started {
+                if b == b'0' {
+                    if seen_dot {
+                        exp10 = exp10.saturating_sub(1);
+                    }
+                } else {
+                    started = true;
+                    if seen_dot {
+                        exp10 = exp10.saturating_sub(1);
+                    }
+                    sig.push(b);
+                }
+            } else {
+                if !seen_dot {
+                    exp10 = exp10.saturating_add(1);
+                }
+                sig.push(b);
+            }
+        }
+    }
+    while sig.last() == Some(&b'0') {
+        sig.pop();
+    }
+    if sig.is_empty() {
+        return true;
+    }
+    match exp10.cmp(&-308) {
+        std::cmp::Ordering::Less => true,
+        std::cmp::Ordering::Greater => false,
+        std::cmp::Ordering::Equal => sig.as_slice() < THRESH_DIGITS.as_slice(),
+    }
 }
 
 /// Parse a float and also return the underscore-free spelling used by toml_rtod_ex.
@@ -433,6 +524,7 @@ pub(crate) fn parse_float_normalized(raw: &[u8]) -> Option<(f64, Vec<u8>)> {
         if !parsed.is_finite()
             || (parsed == 0.0 && nonzero_mantissa)
             || (parsed != 0.0 && parsed.abs() < f64::MIN_POSITIVE)
+            || (parsed.abs() == f64::MIN_POSITIVE && decimal_below_min_normal_threshold(unsigned))
         {
             return None;
         }
