@@ -78,3 +78,21 @@ fn regress_normalize_key_truncates_at_nul_before_newline_check() {
     compare_parse_outputs(parse_bytes(input), &c_lines[0]).unwrap();
     compare_parse_outputs(parse_bytes(table_input), &c_lines[1]).unwrap();
 }
+
+#[test]
+fn regress_normalize_key_error_messages_match_c() {
+    let cases: &[&[u8]] = &[
+        b"\"\x01\" = 1\n",
+        b"\"\\uD800\" = 1\n",
+        b"\"\"\"\\uFFFE\"\"\" = 1\n",
+    ];
+    let queries: Vec<String> = cases.iter().map(|c| format!("P {}", hex(c))).collect();
+    let c_lines = run_oracle_lines(&queries);
+    let mut failures = Vec::new();
+    for (case, c_line) in cases.iter().zip(&c_lines) {
+        if let Err(diff) = compare_parse_outputs(parse_bytes(case), c_line) {
+            failures.push(format!("hex={}: {diff}", hex(case)));
+        }
+    }
+    assert!(failures.is_empty(), "{}", failures.join("\n---\n"));
+}
