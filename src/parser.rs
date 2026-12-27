@@ -469,11 +469,11 @@ impl<'a> Parser<'a> {
             }
             raw.to_vec()
         };
+        let end = key.iter().position(|byte| *byte == 0).unwrap_or(key.len());
+        key.truncate(end);
         if key.contains(&b'\n') {
             return Err(Error::new(token.line, "bad key"));
         }
-        let end = key.iter().position(|byte| *byte == 0).unwrap_or(key.len());
-        key.truncate(end);
         Ok(key)
     }
 
