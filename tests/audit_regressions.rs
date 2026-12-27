@@ -96,3 +96,21 @@ fn regress_normalize_key_error_messages_match_c() {
     }
     assert!(failures.is_empty(), "{}", failures.join("\n---\n"));
 }
+
+#[test]
+fn regress_parse_select_closing_bracket_error_lines() {
+    let cases: &[&[u8]] = &[
+        b"[a.\"\"\"x\\\ny\"\"\"] extra\n",
+        b"[[a.\"\"\"x\\\ny\"\"\"]\n",
+        b"[a.\"\"\"x\\\ny\"\"\"\n",
+    ];
+    let queries: Vec<String> = cases.iter().map(|c| format!("P {}", hex(c))).collect();
+    let c_lines = run_oracle_lines(&queries);
+    let mut failures = Vec::new();
+    for (case, c_line) in cases.iter().zip(&c_lines) {
+        if let Err(diff) = compare_parse_outputs(parse_bytes(case), c_line) {
+            failures.push(format!("hex={}: {diff}", hex(case)));
+        }
+    }
+    assert!(failures.is_empty(), "{}", failures.join("\n---\n"));
+}
