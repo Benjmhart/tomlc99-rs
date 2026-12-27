@@ -114,3 +114,28 @@ fn regress_parse_select_closing_bracket_error_lines() {
     }
     assert!(failures.is_empty(), "{}", failures.join("\n---\n"));
 }
+
+#[test]
+fn regress_parse_int_strtoll_whitespace_and_base0() {
+    let cases: &[&[u8]] = &[
+        b" 1", b"\t1", b"\x0b1", b"\x0c1", b"\r1", b"\n1", b" 010", b" 0x10", b"0x 1", b" ",
+        b"+ 1", b"0b 1", b"0o 7",
+    ];
+    let queries: Vec<String> = cases.iter().map(|c| format!("S {}", hex(c))).collect();
+    let c_lines = run_oracle_lines(&queries);
+    let mut failures = Vec::new();
+    for (case, c_line) in cases.iter().zip(&c_lines) {
+        let c_dump = parse_c_scalar_line(c_line);
+        let r_dump = format_scalar_direct_dump(case);
+        // Only assert integer field parity in this regression test.
+        let c_i = c_dump.split(',').find(|f| f.starts_with("i=")).unwrap();
+        let r_i = r_dump.split(',').find(|f| f.starts_with("i=")).unwrap();
+        if r_i != c_i {
+            failures.push(format!(
+                "raw={case:?} hex={}: C={c_i} Rust={r_i}",
+                hex(case)
+            ));
+        }
+    }
+    assert!(failures.is_empty(), "{}", failures.join("\n---\n"));
+}
