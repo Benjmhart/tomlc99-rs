@@ -243,3 +243,55 @@ fn regress_parse_float_hex_huge_exponent_no_overflow() {
             .is_none()
     );
 }
+
+#[test]
+fn regress_parse_float_min_normal_underflow_threshold() {
+    let scalar_cases: &[&[u8]] = &[
+        b"2.2250738585072012e-308",
+        b"-2.225073858507201259e-308",
+        b"2.2250738585072012595e-308",
+        b"2.2250738585072012596e-308",
+        b"2.2250738585072013e-308",
+        b"22250738585072012e-324",
+        b"0.022250738585072012e-306",
+        b" 002.2250738585072012e-00308",
+        b"2.22507385850720125957382125702076802007701776340698873928837676330601332841749757068540634e-308",
+        b"2.22507385850720125957382125702076802007701776340698873928837676330601332841749757068540635e-308",
+        b" 0x1fffffffffffff7p-1079",
+        b" 0x1fffffffffffff8p-1079",
+        b" -0x1fffffffffffff8p-1079",
+    ];
+    let doc_cases: &[&[u8]] = &[
+        b"a = 2.2250738585072012e-308\n",
+        b"a = -2.225073858507201259e-308\n",
+        b"a = [2.2250738585072012e-308]\n",
+        b"a = 2.2250738585072012596e-308\n",
+    ];
+    let mut queries = Vec::with_capacity(scalar_cases.len() + doc_cases.len());
+    for case in scalar_cases {
+        queries.push(format!("S {}", hex(case)));
+    }
+    for case in doc_cases {
+        queries.push(format!("P {}", hex(case)));
+    }
+    let c_lines = run_oracle_lines(&queries);
+    let (s_lines, d_lines) = c_lines.split_at(scalar_cases.len());
+
+    let mut failures = Vec::new();
+    for (case, c_line) in scalar_cases.iter().zip(s_lines) {
+        let c_dump = parse_c_scalar_line(c_line);
+        let r_dump = format_scalar_direct_dump(case);
+        if r_dump != c_dump {
+            failures.push(format!(
+                "raw={case:?} hex={}: C={c_dump} Rust={r_dump}",
+                hex(case)
+            ));
+        }
+    }
+    for (case, c_line) in doc_cases.iter().zip(d_lines) {
+        if let Err(diff) = compare_parse_outputs(parse_bytes(case), c_line) {
+            failures.push(format!("doc hex={}: {diff}", hex(case)));
+        }
+    }
+    assert!(failures.is_empty(), "{}", failures.join("\n---\n"));
+}
