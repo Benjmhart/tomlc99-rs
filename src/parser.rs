@@ -1,4 +1,4 @@
-use crate::scalar::{normalize_string, scan_date, scan_time};
+use crate::scalar::{normalize_string_err, scan_date, scan_time};
 use crate::{Array, ArrayItem, ArrayKind, Document, RawValue, ScalarType, Table};
 use std::error::Error as StdError;
 use std::fmt;
@@ -457,8 +457,8 @@ impl<'a> Parser<'a> {
             if quote == b'\'' {
                 raw[start..end].to_vec()
             } else {
-                normalize_string(&raw[start..end], true, triple)
-                    .ok_or_else(|| Error::new(token.line, "invalid string key"))?
+                normalize_string_err(&raw[start..end], true, triple)
+                    .map_err(|message| Error::new(token.line, message))?
             }
         } else {
             if !raw
@@ -469,11 +469,11 @@ impl<'a> Parser<'a> {
             }
             raw.to_vec()
         };
+        let end = key.iter().position(|byte| *byte == 0).unwrap_or(key.len());
+        key.truncate(end);
         if key.contains(&b'\n') {
             return Err(Error::new(token.line, "bad key"));
         }
-        let end = key.iter().position(|byte| *byte == 0).unwrap_or(key.len());
-        key.truncate(end);
         Ok(key)
     }
 
@@ -705,17 +705,17 @@ impl<'a> Parser<'a> {
             current.0.push(Segment::Table(last));
         }
         if self.tok.kind != TokenKind::RBracket {
-            return Err(Error::new(line, "expects ]"));
+            return Err(Error::new(self.tok.line, "expects ]"));
         }
         if array_table {
             if self.input.get(self.tok.pos + 1) != Some(&b']') {
-                return Err(Error::new(line, "expects ]]"));
+                return Err(Error::new(self.tok.line, "expects ]]"));
             }
             self.eat(TokenKind::RBracket, true)?;
         }
         self.eat(TokenKind::RBracket, true)?;
         if self.tok.kind != TokenKind::Newline {
-            return Err(Error::new(line, "extra chars after ] or ]]"));
+            return Err(Error::new(self.tok.line, "extra chars after ] or ]]"));
         }
         Ok(current)
     }
